@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import AppShell from "../components/AppShell";
 import { ThemeProvider } from "../components/theme-provider";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import "../theme.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,14 +31,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning={true}>
-     <body
-       className={`${geistSans.variable} ${geistMono.variable} antialiased font-sans`}
-     >
-       <ThemeProvider>
-         <AppShell>
-           {children}
-         </AppShell>
-       </ThemeProvider>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased font-sans`}>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );
