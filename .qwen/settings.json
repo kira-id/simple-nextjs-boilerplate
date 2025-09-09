@@ -1,8 +1,7 @@
 {
   "contextFileName": [
     "CONVENTIONS.md",
-    "src/app/layout.tsx",
-    "src/app/page.tsx",
     "conventions/game-development.md"
-  ]
+  ],
+  "excludeTools": ["run_shell_command(pnpm install)"]
 }

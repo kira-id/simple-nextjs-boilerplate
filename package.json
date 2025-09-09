@@ -10,11 +10,17 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest run --coverage",
     "enable-gamedev": "pnpm add file:packages/game-dev && bash scripts/enable-gamedev-qwen.sh",
     "disable-gamedev": "pnpm remove @kira4i/game-dev && bash scripts/disable-gamedev-qwen.sh",
     "check-gamedev": "bash scripts/check-gamedev.sh",
     "toggle-qwen-gamedev": "bash scripts/toggle-qwen-gamedev.sh",
-    "check-qwen-context": "bash scripts/check-qwen-context.sh"
+    "check-qwen-context": "bash scripts/check-qwen-context.sh",
+    "generate-ts-paths": "node scripts/generate-ts-paths.js",
+    "postinstall": "node scripts/generate-ts-paths.js"
   },
   "dependencies": {
     "@kira4i/game-dev": "file:packages/game-dev",
@@ -39,10 +45,18 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@typescript-eslint/eslint-plugin": "^8.22.0",
+    "@typescript-eslint/parser": "^8.22.0",
+    "@vitest/coverage-v8": "^3.0.4",
+    "@vitest/eslint-plugin": "^1.1.25",
+    "@vitest/ui": "^3.0.4",
     "eslint": "^9",
     "eslint-config-next": "15.5.2",
+    "jsdom": "^26.0.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "tsx": "^4.19.2",
+    "typescript": "^5",
+    "vitest": "^3.0.4"
   },
   "packageManager": "pnpm@10.15.1+sha512.34e538c329b5553014ca8e8f4535997f96180a1d0f614339357449935350d924e22f8614682191264ec33d1462ac21561aff97f6bb18065351c162c7e8f6de67"
 }

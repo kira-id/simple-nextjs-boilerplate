@@ -20,6 +20,20 @@ const eslintConfig = [
       "next-env.d.ts",
     ],
   },
+  // TypeScript and JavaScript linting
+  ...compat.extends("@typescript-eslint/recommended"),
+  // Vitest linting
+  ...compat.extends("plugin:vitest/recommended"),
+  {
+    files: ["**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "**/*.spec.tsx"],
+    env: {
+      "vitest/globals": true,
+    },
+    plugins: ["vitest"],
+    rules: {
+      "vitest/expect-expect": "off",
+    },
+  },
 ];
 
 export default eslintConfig;

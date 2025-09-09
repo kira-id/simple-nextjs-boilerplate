@@ -1,0 +1,66 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@react-three/drei": [
+        "./packages/game-dev/node_modules/@react-three/drei"
+      ],
+      "@react-three/fiber": [
+        "./packages/game-dev/node_modules/@react-three/fiber"
+      ],
+      "cannon-es": [
+        "./packages/game-dev/node_modules/cannon-es"
+      ],
+      "easystarjs": [
+        "./packages/game-dev/node_modules/easystarjs"
+      ],
+      "framer-motion": [
+        "./packages/game-dev/node_modules/framer-motion"
+      ],
+      "gsap": [
+        "./packages/game-dev/node_modules/gsap"
+      ],
+      "matter-js": [
+        "./packages/game-dev/node_modules/matter-js"
+      ],
+      "phaser": [
+        "./packages/game-dev/node_modules/phaser"
+      ],
+      "pixi.js": [
+        "./packages/game-dev/node_modules/pixi.js"
+      ],
+      "rot-js": [
+        "./packages/game-dev/node_modules/rot-js"
+      ],
+      "seedrandom": [
+        "./packages/game-dev/node_modules/seedrandom"
+      ],
+      "simplex-noise": [
+        "./packages/game-dev/node_modules/simplex-noise"
+      ],
+      "stats.js": [
+        "./packages/game-dev/node_modules/stats.js"
+      ],
+      "three": [
+        "./packages/game-dev/node_modules/three"
+      ],
+      "three-pathfinding": [
+        "./packages/game-dev/node_modules/three-pathfinding"
+      ],
+      "use-sound": [
+        "./packages/game-dev/node_modules/use-sound"
+      ],
+      "yuka": [
+        "./packages/game-dev/node_modules/yuka"
+      ],
+      "@types/matter-js": [
+        "./packages/game-dev/node_modules/@types/matter-js"
+      ],
+      "@types/three": [
+        "./packages/game-dev/node_modules/@types/three"
+      ]
+    }
+  }
+}
