@@ -56,4 +56,4 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
 4. Follow security best practices
 
 ## Link Accessibility
-All links should be directly or indirectly accessible from the main page (index.html) for good navigation and discoverability.
+All links should be directly or indirectly accessible from the main page ( @src/app/page.tsx ) for good navigation and discoverability.

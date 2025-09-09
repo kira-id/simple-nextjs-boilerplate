@@ -1,3 +1,8 @@
 {
-    "contextFileName": ["CONVENTIONS.md", "conventions/game-development.md"]
+  "contextFileName": [
+    "CONVENTIONS.md",
+    "src/app/layout.tsx",
+    "src/app/page.tsx",
+    "conventions/game-development.md"
+  ]
 }

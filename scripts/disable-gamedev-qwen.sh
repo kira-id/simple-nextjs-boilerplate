@@ -1,8 +1,6 @@
 #!/bin/bash
 
-# Update Qwen settings to exclude game development conventions when disabled
-echo '{
-    "contextFileName": ["CONVENTIONS.md"]
-}' > .qwen/settings.json
+# Remove game development conventions from Qwen settings
+./scripts/remove-qwen-context.sh "conventions/game-development.md"
 
 echo "✅ Qwen settings updated to exclude game development conventions"
