@@ -10,13 +10,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "enable-gamedev": "pnpm add -D file:packages/game-dev && bash scripts/enable-gamedev-qwen.sh",
+    "enable-gamedev": "pnpm add file:packages/game-dev && bash scripts/enable-gamedev-qwen.sh",
     "disable-gamedev": "pnpm remove @kira4i/game-dev && bash scripts/disable-gamedev-qwen.sh",
     "check-gamedev": "bash scripts/check-gamedev.sh",
     "toggle-qwen-gamedev": "bash scripts/toggle-qwen-gamedev.sh",
     "check-qwen-context": "bash scripts/check-qwen-context.sh"
   },
   "dependencies": {
+    "@kira4i/game-dev": "file:packages/game-dev",
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.57.4",
     "@tanstack/react-query": "^5.87.1",
@@ -34,7 +35,6 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
-    "@kira4i/game-dev": "file:packages/game-dev",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
