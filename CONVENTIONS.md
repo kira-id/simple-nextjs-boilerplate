@@ -22,6 +22,7 @@ We are using pnpm as the package manager.
 - **Immer 10.1.3**: Library for working with immutable state.
 - **TanStack Query (React Query) 5.x**: Powerful data fetching library for caching, synchronization, and background updates.
 - **Supabase 2.x**: Open source Firebase alternative providing database, authentication, realtime, and storage services.
+- **@supabase/ssr**: Supabase client library for server-side rendering applications.
 
 ## Supabase Integration
 
@@ -35,28 +36,24 @@ src/
         ├── database.types.ts # TypeScript types for Supabase database
         ├── hooks.ts         # React hooks for Supabase features
         ├── index.ts         # Main exports
-        ├── server.ts        # Server-side Supabase client
         └── utils.ts         # Utility functions for all Supabase features
 ```
 
 ### Features
 1. **Database**: PostgreSQL database with type-safe queries
 2. **Authentication**: Email/password and OAuth authentication
-3. **Realtime**: Real-time data updates with WebSocket connections
-4. **Storage**: File storage with public and private access controls
+3. **Storage**: File storage with public and private access controls
 
 ### Environment Variables
 The following environment variables are required:
 - `NEXT_PUBLIC_SUPABASE_URL`: Supabase project URL
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`: Supabase anonymous key
-- `SUPABASE_SERVICE_ROLE_KEY`: Supabase service role key (for server-side operations)
 
 ### Usage Guidelines
 1. Use the provided React hooks for client-side operations
 2. Use utility functions for complex operations
-3. Use the server client for server-side operations
-4. Always handle errors appropriately
-5. Follow security best practices for client-side vs server-side operations
+3. Always handle errors appropriately
+4. Follow security best practices for client-side operations
 
 ## Link Accessibility Guideline
 
