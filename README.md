@@ -45,6 +45,46 @@ SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
 
 See `src/lib/supabase/README.md` for detailed usage instructions.
 
+## Game Development Support
+
+This project includes optional game development capabilities that can be enabled when needed:
+
+- **2D Game Engines**: Phaser 3 for full-featured 2D games
+- **3D Libraries**: Three.js with React integration
+- **Physics Engines**: Matter.js for 2D physics
+- **Audio Libraries**: Howler.js and Tone.js for sound
+- **Animation Libraries**: GSAP and Framer Motion
+- **Utilities**: Pathfinding, AI, procedural generation tools
+
+### Enabling Game Development
+
+To enable game development dependencies:
+
+```bash
+pnpm enable-gamedev
+```
+
+To disable game development dependencies:
+
+```bash
+pnpm disable-gamedev
+```
+
+### Managing Qwen Context
+
+The project automatically manages Qwen context files based on whether game development is enabled:
+
+- When game development is enabled: Qwen includes both `CONVENTIONS.md` and `conventions/game-development.md`
+- When game development is disabled: Qwen includes only `CONVENTIONS.md`
+
+You can also manually toggle the Qwen context without enabling/disabling the entire package:
+
+```bash
+pnpm toggle-qwen-gamedev
+```
+
+See `@conventions/game-development.md` and `@conventions/game-dev-package.md` for detailed usage instructions.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

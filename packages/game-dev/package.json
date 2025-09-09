@@ -1,0 +1,31 @@
+{
+  "name": "@kira4i/game-dev",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Game development dependencies for Kira4i projects",
+  "keywords": ["game", "gamedev", "phaser", "threejs"],
+  "dependencies": {
+    "phaser": "^3.80.0",
+    "three": "^0.180.0",
+    "pixi.js": "^8.0.0",
+    "matter-js": "^0.20.0",
+    "react-konva": "^18.2.0",
+    "@react-three/fiber": "^8.15.0",
+    "@react-three/drei": "^9.112.0",
+    "use-sound": "^4.0.1",
+    "gsap": "^3.13.0",
+    "framer-motion": "^11.0.0",
+    "stats.js": "^0.17.0",
+    "easystarjs": "^0.4.4",
+    "yuka": "^0.7.8",
+    "cannon-es": "^0.20.0",
+    "three-pathfinding": "^1.3.0",
+    "seedrandom": "^3.0.5",
+    "simplex-noise": "^4.0.3",
+    "rot-js": "^2.2.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0",
+    "@types/matter-js": "^0.19.6"
+  }
+}

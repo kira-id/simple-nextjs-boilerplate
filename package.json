@@ -2,11 +2,19 @@
   "name": "my-next-app",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "enable-gamedev": "pnpm add -D file:packages/game-dev && bash scripts/enable-gamedev-qwen.sh",
+    "disable-gamedev": "pnpm remove @kira4i/game-dev && bash scripts/disable-gamedev-qwen.sh",
+    "check-gamedev": "bash scripts/check-gamedev.sh",
+    "toggle-qwen-gamedev": "bash scripts/toggle-qwen-gamedev.sh",
+    "check-qwen-context": "bash scripts/check-qwen-context.sh"
   },
   "dependencies": {
     "@supabase/ssr": "^0.7.0",
@@ -26,6 +34,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@kira4i/game-dev": "file:packages/game-dev",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

@@ -1,0 +1,21 @@
+# Build outputs
+.next/
+dist/
+build/
+
+# Dependency directories
+node_modules/
+.pnpm-store/
+
+# Log files
+*.log
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
