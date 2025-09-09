@@ -20,6 +20,31 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Supabase Integration
+
+This project is ready for Supabase integration with support for all Supabase features:
+
+- **Database**: PostgreSQL database with type-safe queries
+- **Authentication**: Email/password and OAuth authentication
+- **Realtime**: Real-time data updates with WebSocket connections
+- **Storage**: File storage with public and private access controls
+
+### Setup
+
+1. Create a Supabase project at [https://supabase.com](https://supabase.com)
+2. Copy your project URL and API keys
+3. Add them to your `.env.local` file:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=your-supabase-project-url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
+```
+
+### Usage
+
+See `src/lib/supabase/README.md` for detailed usage instructions.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
