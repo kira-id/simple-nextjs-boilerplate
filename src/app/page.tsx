@@ -1,5 +1,3 @@
-import { ArrowRightIcon, PlayIcon, ShieldCheckIcon, SparklesIcon } from '@heroicons/react/24/outline'; // Assuming Heroicons is installed; otherwise, use SVGs.
-
 export default function Page() {
   return (
     <div className="min-h-screen bg-gray-50">
@@ -19,7 +17,7 @@ export default function Page() {
                 Get Started Free
               </button>
               <button className="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition-all duration-300">
-                Learn More <ArrowRightIcon className="w-5 h-5 inline ml-2" />
+                Learn More <svg className="w-5 h-5 inline ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
               </button>
             </div>
           </div>
@@ -43,21 +41,21 @@ export default function Page() {
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center p-6 rounded-xl bg-gray-50 hover:bg-blue-50 transition-all duration-300 transform hover:-translate-y-2 shadow-lg">
-              <SparklesIcon className="w-12 h-12 text-blue-600 mx-auto mb-4" />
+              <svg className="w-12 h-12 text-blue-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Innovative Solutions</h3>
               <p className="text-gray-600">
                 Cutting-edge technology tailored to your needs, ensuring scalability and performance.
               </p>
             </div>
             <div className="text-center p-6 rounded-xl bg-gray-50 hover:bg-green-50 transition-all duration-300 transform hover:-translate-y-2 shadow-lg">
-              <ShieldCheckIcon className="w-12 h-12 text-green-600 mx-auto mb-4" />
+              <svg className="w-12 h-12 text-green-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Secure & Reliable</h3>
               <p className="text-gray-600">
                 Enterprise-grade security with 99.9% uptime, protecting your data at all times.
               </p>
             </div>
             <div className="text-center p-6 rounded-xl bg-gray-50 hover:bg-purple-50 transition-all duration-300 transform hover:-translate-y-2 shadow-lg">
-              <PlayIcon className="w-12 h-12 text-purple-600 mx-auto mb-4" />
+              <svg className="w-12 h-12 text-purple-600 mx-auto mb-4" fill="currentColor" viewBox="0 0 24 24"><path fillRule="evenodd" d="M4.848 2.771A49.144 49.144 0 0112 2.25c2.43 0 4.817.178 7.152.52 1.978.292 3.348 2.024 3.348 3.97v6.02c0 1.946-1.37 3.678-3.348 3.97a48.901 48.901 0 01-3.476.383.39.39 0 00-.297.17l-2.755 4.133a.75.75 0 01-1.248 0l-2.755-4.133a.39.39 0 00-.297-.17 48.9 48.9 0 01-3.476-.384c-1.978-.29-3.348-2.024-3.348-3.97V6.741c0-1.946 1.37-3.68 3.348-3.97z" clipRule="evenodd" /></svg>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">Easy Integration</h3>
               <p className="text-gray-600">
                 Seamless API integrations with your existing stack, deploy in minutes.
