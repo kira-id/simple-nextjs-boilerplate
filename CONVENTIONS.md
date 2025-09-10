@@ -18,36 +18,7 @@ We use **pnpm** as the package manager.
 ## State & Data
 - **Zustand** - Lightweight state management
 - **TanStack Query** - Server state management
-- **Immer** - Immutable state updates
-
-## Project Structure
-
-```
-src/
-├── app/              # Next.js app router pages
-├── components/       # Shared React components
-├── lib/              # Library and utility functions
-│   └── supabase/     # Supabase integration
-└── theme.css         # Global theme styles
-```
-
-## Supabase Integration
-
-### Structure
-```
-src/lib/supabase/
-├── client.ts         # Supabase client configuration
-├── database.types.ts # TypeScript types
-├── hooks.ts          # React hooks
-├── utils.ts          # Utility functions
-└── index.ts          # Main exports
-```
-
-### Environment Variables
-```env
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
-```
+- **Immer** - Immutable state updates5
 
 ### Usage
 1. Use provided React hooks for client-side operations

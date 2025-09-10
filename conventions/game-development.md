@@ -189,63 +189,6 @@ Following our client-side conventions, optimize for mobile performance:
 4. Optimize bundle size by code-splitting game logic
 5. Leverage Next.js caching for static game data
 
-## Project Structure for Games
-
-### File Organization
-```
-src/
-├── app/
-│   └── games/
-│       ├── [gameId]/
-│       │   ├── page.tsx        # Game page
-│       │   ├── components/     # Game-specific components
-│       │   └── hooks/          # Game-specific hooks
-├── components/
-│   └── games/                  # Shared game components
-│       ├── GameCanvas.tsx
-│       ├── GameUI.tsx
-│       └── HUD/
-├── lib/
-│   └── game/                   # Game engine and state
-└── public/
-    └── games/                  # Game assets
-        ├── [gameId]/
-        │   ├── sprites/
-        │   ├── sounds/
-        │   └── levels/
-```
-
-## Game Loop Implementation
-
-### Recommended Pattern
-```typescript
-// useGameLoop.ts
-import { useEffect, useRef } from 'react'
-
-export const useGameLoop = (callback: (deltaTime: number) => void) => {
-  const frameRef = useRef<number>()
-  const lastTimeRef = useRef<number>()
-
-  const loop = (time: number) => {
-    if (lastTimeRef.current !== undefined) {
-      const deltaTime = (time - lastTimeRef.current) / 1000
-      callback(deltaTime)
-    }
-    lastTimeRef.current = time
-    frameRef.current = requestAnimationFrame(loop)
-  }
-
-  useEffect(() => {
-    frameRef.current = requestAnimationFrame(loop)
-    return () => {
-      if (frameRef.current) {
-        cancelAnimationFrame(frameRef.current)
-      }
-    }
-  }, [])
-}
-```
-
 ## Common Errors and Best Practices
 
 ### Class Initialization Order (Phaser)
