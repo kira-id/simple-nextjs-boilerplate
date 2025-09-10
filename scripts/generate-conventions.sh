@@ -21,8 +21,10 @@ fi
 OUTPUT_FILE="CONVENTIONS.md"
 DEFAULT_CONFIG="modules/configs/default.json"
 
-# Create initial file with project header
+# Create initial file with project header and intro
 echo "# Project Conventions" > "$OUTPUT_FILE"
+echo "" >> "$OUTPUT_FILE"
+echo "> These conventions are generated from @modules/configs." >> "$OUTPUT_FILE"
 echo "" >> "$OUTPUT_FILE"
 
 # Function to check if a module is enabled

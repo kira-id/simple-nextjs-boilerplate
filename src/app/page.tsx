@@ -1,4 +1,5 @@
 import React from 'react';
+import FunGame from './components/FunGame';
 
 type Feature = { title: string; description: string };
 
@@ -120,6 +121,8 @@ const FeaturesGrid: React.FC = () => {
   );
 };
 
+
+
 const TestimonialCard: React.FC<{ t: { name: string; text: string } }> = ({ t }) => (
   <div className="bg-white rounded-xl p-6 shadow-md">
     <p className="text-gray-700">{t.text}</p>
@@ -189,6 +192,25 @@ export default function HomePage() {
       <main className="min-h-screen">
         <Hero />
         <FeaturesGrid />
+        <section id="game" className="py-16 bg-white">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="grid lg:grid-cols-2 gap-8 items-start">
+              <div>
+                <h2 className="text-3xl font-extrabold mb-3">Take a quick brain break</h2>
+                <p className="text-gray-600 mb-6">
+                  Play a tiny arcade game right on the landing page. Catch the goodies, dodge the bombs, and see if you can
+                  beat your high score!
+                </p>
+                <ul className="text-sm text-gray-600 list-disc pl-5 space-y-1">
+                  <li>Keyboard: use ←/→ or A/D. Press P to pause.</li>
+                  <li>Mobile: drag to move, tap the canvas to pause/resume.</li>
+                  <li>Tip: streaks speed up the game and boost challenge.</li>
+                </ul>
+              </div>
+              <FunGame />
+            </div>
+          </div>
+        </section>
         <TestimonialsCarousel />
         <CTASection />
       </main>
@@ -196,4 +218,3 @@ export default function HomePage() {
     </>
   );
 }
-
