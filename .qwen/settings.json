@@ -1,7 +1,0 @@
-{
-  "contextFileName": [
-    "CONVENTIONS.md",
-    "conventions/game-development.md"
-  ],
-  "excludeTools": ["run_shell_command(pnpm install)"]
-}

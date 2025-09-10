@@ -1,0 +1,176 @@
+{
+  "name": "default",
+  "description": "Default project configuration",
+  "dependencies": {
+    "@supabase/ssr": {
+      "version": "^0.7.0",
+      "mainUse": "Handling server-side rendering with Supabase authentication",
+      "docs": "https://supabase.com/docs/guides/auth/server-side"
+    },
+    "@supabase/supabase-js": {
+      "version": "^2.57.4",
+      "mainUse": "Handling backend services including database, authentication, and storage",
+      "docs": "https://supabase.com/docs/reference/javascript/start"
+    },
+    "@tanstack/react-query": {
+      "version": "^5.87.1",
+      "mainUse": "Managing server state and data fetching with caching",
+      "docs": "https://tanstack.com/query/latest/docs/framework/react/overview"
+    },
+    "class-variance-authority": {
+      "version": "^0.7.0",
+      "mainUse": "Creating reusable component variants with consistent styling",
+      "docs": "https://cva.style/docs"
+    },
+    "clsx": {
+      "version": "^2.1.1",
+      "mainUse": "Conditionally combining CSS class names",
+      "docs": "https://github.com/lukeed/clsx#readme"
+    },
+    "framer-motion": {
+      "version": "^12.23.12",
+      "mainUse": "Creating complex UI animations and transitions",
+      "docs": "https://www.framer.com/docs/"
+    },
+    "immer": {
+      "version": "^10.1.3",
+      "mainUse": "Simplifying immutable state updates in complex reducers",
+      "docs": "https://immerjs.github.io/immer/"
+    },
+    "lucide-react": {
+      "version": "^0.474.0",
+      "mainUse": "Providing SVG icons for UI components",
+      "docs": "https://lucide.dev/guide/packages/lucide-react"
+    },
+    "next": {
+      "version": "15.5.2",
+      "mainUse": "Building the main web application with server-side rendering and API routes",
+      "docs": "https://nextjs.org/docs"
+    },
+    "next-themes": {
+      "version": "^0.4.6",
+      "mainUse": "Managing light and dark theme switching in the application",
+      "docs": "https://github.com/pacocoursey/next-themes#readme"
+    },
+    "react": {
+      "version": "19.1.0",
+      "mainUse": "Creating interactive UI components for the web application",
+      "docs": "https://react.dev/reference/react"
+    },
+    "react-dom": {
+      "version": "19.1.0",
+      "mainUse": "Rendering React components in the browser DOM",
+      "docs": "https://react.dev/reference/react-dom"
+    },
+    "tailwind-merge": {
+      "version": "^2.6.0",
+      "mainUse": "Resolving conflicts in Tailwind CSS class names",
+      "docs": "https://github.com/dcastil/tailwind-merge#readme"
+    },
+    "tailwindcss-animate": {
+      "version": "^1.0.7",
+      "mainUse": "Adding animation utilities to Tailwind CSS",
+      "docs": "https://github.com/jamiebuilds/tailwindcss-animate#readme"
+    },
+    "zustand": {
+      "version": "^5.0.8",
+      "mainUse": "Managing global application state",
+      "docs": "https://docs.pmnd.rs/zustand/getting-started/introduction"
+    }
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": {
+      "version": "^3",
+      "mainUse": "ESLint configuration utilities",
+      "docs": "https://eslint.org/docs/latest/use/configure/"
+    },
+    "@tailwindcss/postcss": {
+      "version": "^4",
+      "mainUse": "PostCSS plugin for Tailwind CSS",
+      "docs": "https://tailwindcss.com/docs/installation/using-postcss"
+    },
+    "@types/node": {
+      "version": "^20",
+      "mainUse": "TypeScript definitions for Node.js",
+      "docs": "https://www.npmjs.com/package/@types/node"
+    },
+    "@types/react": {
+      "version": "^19",
+      "mainUse": "TypeScript definitions for React",
+      "docs": "https://www.npmjs.com/package/@types/react"
+    },
+    "@types/react-dom": {
+      "version": "^19",
+      "mainUse": "TypeScript definitions for React DOM",
+      "docs": "https://www.npmjs.com/package/@types/react-dom"
+    },
+    "@typescript-eslint/eslint-plugin": {
+      "version": "^8.22.0",
+      "mainUse": "TypeScript plugin for ESLint",
+      "docs": "https://typescript-eslint.io/"
+    },
+    "@typescript-eslint/parser": {
+      "version": "^8.22.0",
+      "mainUse": "TypeScript parser for ESLint",
+      "docs": "https://typescript-eslint.io/"
+    },
+    "@vitest/coverage-v8": {
+      "version": "^3.0.4",
+      "mainUse": "Code coverage for Vitest using V8",
+      "docs": "https://vitest.dev/guide/coverage.html"
+    },
+    "@vitest/eslint-plugin": {
+      "version": "^1.1.25",
+      "mainUse": "ESLint plugin for Vitest",
+      "docs": "https://www.npmjs.com/package/@vitest/eslint-plugin"
+    },
+    "@vitest/ui": {
+      "version": "^3.0.4",
+      "mainUse": "UI for Vitest testing",
+      "docs": "https://vitest.dev/guide/ui.html"
+    },
+    "eslint": {
+      "version": "^9",
+      "mainUse": "JavaScript/TypeScript linter",
+      "docs": "https://eslint.org/"
+    },
+    "eslint-config-next": {
+      "version": "15.5.2",
+      "mainUse": "ESLint configuration for Next.js",
+      "docs": "https://nextjs.org/docs/basic-features/eslint"
+    },
+    "jsdom": {
+      "version": "^26.0.0",
+      "mainUse": "DOM implementation for testing",
+      "docs": "https://github.com/jsdom/jsdom"
+    },
+    "tailwindcss": {
+      "version": "^4",
+      "mainUse": "Utility-first CSS framework",
+      "docs": "https://tailwindcss.com/docs/installation"
+    },
+    "tsx": {
+      "version": "^4.19.2",
+      "mainUse": "TypeScript execution environment",
+      "docs": "https://www.npmjs.com/package/tsx"
+    },
+    "typescript": {
+      "version": "^5",
+      "mainUse": "Typed superset of JavaScript",
+      "docs": "https://www.typescriptlang.org/"
+    },
+    "vitest": {
+      "version": "^3.0.4",
+      "mainUse": "Next generation testing framework",
+      "docs": "https://vitest.dev/"
+    }
+  },
+  "conventions": {
+    "coreValues": [
+      "**Expressive modern UI/UX**: The design should be clean, modern, and visually appealing, utilizing contemporary UI/UX principles.",
+      "**Minimize pages**: Make as if it is a single page application, only make routing if necessary.",
+      "**Hyperlinks-oriented**: Use hyperlinks to connect related content and provide easy navigation.",
+      "**Maximize the use of libraries**: Use as many libraries as possible to make the code more efficient and effective."
+    ]
+  }
+}

@@ -1,1 +1,0 @@
-// Utility functions for all Supabase features

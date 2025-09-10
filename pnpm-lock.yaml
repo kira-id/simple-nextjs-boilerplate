@@ -8,9 +8,6 @@ importers:
 
   .:
     dependencies:
-      '@kira4i/game-dev':
-        specifier: file:packages/game-dev
-        version: link:packages/game-dev
       '@supabase/ssr':
         specifier: ^0.7.0
         version: 0.7.0(@supabase/supabase-js@2.57.4)
@@ -38,6 +35,9 @@ importers:
       next-themes:
         specifier: ^0.4.6
         version: 0.4.6(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+      phaser:
+        specifier: ^3.90.0
+        version: 3.90.0
       react:
         specifier: 19.1.0
         version: 19.1.0

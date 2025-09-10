@@ -70,20 +70,28 @@ To disable game development dependencies:
 pnpm disable-gamedev
 ```
 
-### Managing Qwen Context
+### Managing Modules and Conventions
 
-The project automatically manages Qwen context files based on whether game development is enabled:
+The project uses a modular system for managing dependencies and conventions:
 
-- When game development is enabled: Qwen includes both `CONVENTIONS.md` and `conventions/game-development.md`
-- When game development is disabled: Qwen includes only `CONVENTIONS.md`
+- Core project conventions are always included in `CONVENTIONS.md`
+- Additional module conventions are combined into `CONVENTIONS.md` when modules are enabled
+- Qwen context files are automatically managed based on enabled modules
 
-You can also manually toggle the Qwen context without enabling/disabling the entire package:
+You can enable or disable modules as needed:
 
 ```bash
+# Enable game development module
+pnpm enable-gamedev
+
+# Disable game development module
+pnpm disable-gamedev
+
+# Toggle game development conventions only (without dependencies)
 pnpm toggle-qwen-gamedev
 ```
 
-See `@conventions/game-development.md` and `@conventions/game-dev-package.md` for detailed usage instructions.
+See `@instructions/module-management.md` for detailed usage instructions.
 
 ## Learn More
 
