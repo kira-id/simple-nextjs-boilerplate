@@ -1,6 +1,9 @@
 import { dirname } from "path";
 import { fileURLToPath } from "url";
 import { FlatCompat } from "@eslint/eslintrc";
+import pluginTs from "@typescript-eslint/eslint-plugin";
+import tsParser from "@typescript-eslint/parser";
+import pluginVitest from "@vitest/eslint-plugin";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -21,17 +24,35 @@ const eslintConfig = [
     ],
   },
   // TypeScript and JavaScript linting
-  ...compat.extends("@typescript-eslint/recommended"),
+  {
+    files: ["**/*.ts", "**/*.tsx"],
+    languageOptions: {
+      parser: tsParser,
+      parserOptions: {
+        project: "./tsconfig.json",
+      },
+    },
+    plugins: {
+      "@typescript-eslint": pluginTs,
+    },
+    rules: {
+      ...pluginTs.configs.recommended.rules,
+    },
+  },
   // Vitest linting
-  ...compat.extends("plugin:vitest/recommended"),
   {
     files: ["**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "**/*.spec.tsx"],
-    env: {
-      "vitest/globals": true,
+    plugins: {
+      vitest: pluginVitest,
     },
-    plugins: ["vitest"],
     rules: {
+      ...pluginVitest.configs.recommended.rules,
       "vitest/expect-expect": "off",
+    },
+    languageOptions: {
+      globals: {
+        ...pluginVitest.environments.env.globals,
+      },
     },
   },
 ];

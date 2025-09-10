@@ -129,6 +129,11 @@
       "mainUse": "UI for Vitest testing",
       "docs": "https://vitest.dev/guide/ui.html"
     },
+    "autoprefixer": {
+      "version": "^10",
+      "mainUse": "Adds vendor prefixes to CSS using Browserslist",
+      "docs": "https://github.com/postcss/autoprefixer"
+    },
     "eslint": {
       "version": "^9",
       "mainUse": "JavaScript/TypeScript linter",
@@ -143,6 +148,11 @@
       "version": "^26.0.0",
       "mainUse": "DOM implementation for testing",
       "docs": "https://github.com/jsdom/jsdom"
+    },
+    "postcss": {
+      "version": "^8",
+      "mainUse": "CSS transformer and plugin runner",
+      "docs": "https://postcss.org/"
     },
     "tailwindcss": {
       "version": "^4",
@@ -167,6 +177,7 @@
   },
   "conventions": {
     "coreValues": [
+      "Use App Router (app directory) instead of Pages Router (pages directory)",
       "**Expressive modern UI/UX**: The design should be clean, modern, and visually appealing, utilizing contemporary UI/UX principles.",
       "**Minimize pages**: Make as if it is a single page application, only make routing if necessary.",
       "**Hyperlinks-oriented**: Use hyperlinks to connect related content and provide easy navigation.",
