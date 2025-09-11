@@ -182,7 +182,8 @@
       "**Expressive modern UI/UX**: The design should be clean, modern, and visually appealing, utilizing contemporary UI/UX principles.",
       "**Minimize pages**: Make as if it is a single page application, only make routing if necessary.",
       "**Hyperlinks-oriented**: Use hyperlinks to connect related content and provide easy navigation.",
-      "**Maximize the use of libraries**: Use as many libraries as possible to make the code more efficient and effective."
+      "**Maximize the use of libraries**: Use as many libraries as possible to make the code more efficient and effective.",
+      "Always put sql files in the @sql folder."
     ]
   }
 }

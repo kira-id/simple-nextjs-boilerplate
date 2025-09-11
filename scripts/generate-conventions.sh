@@ -25,6 +25,7 @@ DEFAULT_CONFIG="modules/configs/default.json"
 echo "# Project Conventions" > "$OUTPUT_FILE"
 echo "" >> "$OUTPUT_FILE"
 echo "> These conventions are generated from @modules/configs." >> "$OUTPUT_FILE"
+echo "> Use pnpm." >> "$OUTPUT_FILE"
 echo "" >> "$OUTPUT_FILE"
 
 # Function to check if a module is enabled

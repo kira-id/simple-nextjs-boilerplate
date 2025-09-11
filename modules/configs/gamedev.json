@@ -12,35 +12,35 @@
       "mainUse": "Building 3D scenes with React components using Three.js",
       "docs": "https://docs.pmnd.rs/react-three-fiber/introduction"
     },
-    "cannon-es": {
-      "version": "^0.20.0",
-      "mainUse": "Implementing 3D physics simulation for games",
-      "docs": "https://github.com/reactif/cannon-es"
+    "@react-three/rapier": {
+      "version": "^2.1.0",
+      "mainUse": "High-performance physics for react-three-fiber using Rapier",
+      "docs": "https://docs.pmnd.rs/rapier/introduction"
     },
-    "easystarjs": {
-      "version": "^0.4.4",
+    "@pixi/react": {
+      "version": "^8.0.3",
+      "mainUse": "React components for PixiJS to build 2D games and graphics",
+      "docs": "https://github.com/pixijs/pixi-react"
+    },
+    "astar-typescript": {
+      "version": "^1.2.7",
       "mainUse": "Implementing A* pathfinding for character movement",
-      "docs": "https://easystarjs.com/"
+      "docs": "https://github.com/donDonald/astar-typescript"
     },
     "gsap": {
       "version": "^3.13.0",
       "mainUse": "Animating UI elements and game objects with high performance",
       "docs": "https://greensock.com/docs/"
     },
-    "matter-js": {
-      "version": "^0.20.0",
-      "mainUse": "Implementing 2D physics simulation for games",
-      "docs": "https://brm.io/matter-js/"
-    },
-    "phaser": {
-      "version": "^3.90.0",
-      "mainUse": "Creating 2D HTML5 games with canvas and WebGL rendering",
-      "docs": "https://photonstorm.github.io/phaser3-docs/"
-    },
     "pixi.js": {
       "version": "^8.12.0",
       "mainUse": "Rendering high-performance 2D graphics and animations",
       "docs": "https://pixijs.io/guides/"
+    },
+    "planck": {
+      "version": "^1.4.2",
+      "mainUse": "Implementing 2D physics simulation for games using Box2D port",
+      "docs": "https://piqnt.com/planck.js/"
     },
     "rot-js": {
       "version": "^2.2.1",
@@ -84,11 +84,6 @@
     }
   },
   "devDependencies": {
-    "@types/matter-js": {
-      "version": "^0.20.0",
-      "mainUse": "TypeScript definitions for Matter.js",
-      "docs": "https://www.npmjs.com/package/@types/matter-js"
-    },
     "@types/three": {
       "version": "^0.180.0",
       "mainUse": "TypeScript definitions for Three.js",
@@ -104,9 +99,9 @@
       "**No data URLs**: Never use `data:image/png` as URLs",
       "**Real assets only**: Use either real CDN images or procedurally generated assets",
       "**Procedural generation**: When assets are missing, implement procedural generation",
-      "**Pure 2D games**: Use Phaser 3",
-      "**Any 3D elements**: Use Three.js (Phaser allowed for HUD overlays)",
-      "**Hybrid games**: Combine both as needed (Phaser for UI/HUD, Three.js for 3D elements)"
+      "**Pure 2D games**: Use Pixi.js with @pixi/react",
+      "**Any 3D elements**: Use Three.js",
+      "**Hybrid games**: Combine both as needed (Pixi.js for UI/HUD, Three.js for 3D elements)"
     ]
   }
 }

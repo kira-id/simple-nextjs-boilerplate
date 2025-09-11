@@ -1,6 +1,7 @@
 # Project Conventions
 
 > These conventions are generated from @modules/configs.
+> Use pnpm.
 
 ## Core Values (Mandatory)
 - Use App Router (app directory) instead of Pages Router (pages directory)
@@ -9,6 +10,7 @@
 - **Minimize pages**: Make as if it is a single page application, only make routing if necessary.
 - **Hyperlinks-oriented**: Use hyperlinks to connect related content and provide easy navigation.
 - **Maximize the use of libraries**: Use as many libraries as possible to make the code more efficient and effective.
+- Always put sql files in the @sql folder.
 - **Mobile-friendly**: Design with both keyboard and touch controls. Plan for vertical play orientation.
 - **No placeholders**: Remove any fake or dead asset paths. Use real assets or procedural generation.
 - **Correct collisions**: Hitboxes must precisely match visual representations.
@@ -16,30 +18,30 @@
 - **No data URLs**: Never use `data:image/png` as URLs
 - **Real assets only**: Use either real CDN images or procedurally generated assets
 - **Procedural generation**: When assets are missing, implement procedural generation
-- **Pure 2D games**: Use Phaser 3
-- **Any 3D elements**: Use Three.js (Phaser allowed for HUD overlays)
-- **Hybrid games**: Combine both as needed (Phaser for UI/HUD, Three.js for 3D elements)
+- **Pure 2D games**: Use Pixi.js with @pixi/react
+- **Any 3D elements**: Use Three.js
+- **Hybrid games**: Combine both as needed (Pixi.js for UI/HUD, Three.js for 3D elements)
 
 ## Core Libraries
 
+- **[@pixi/react](https://www.npmjs.com/package/@pixi/react)**: ^0.3.2
 - **[@react-three/drei](https://www.npmjs.com/package/@react-three/drei)**: ^10.7.5
 - **[@react-three/fiber](https://www.npmjs.com/package/@react-three/fiber)**: ^9.3.0
+- **[@react-three/rapier](https://www.npmjs.com/package/@react-three/rapier)**: ^0.11.5
 - **[@supabase/ssr](https://www.npmjs.com/package/@supabase/ssr)**: ^0.7.0
 - **[@supabase/supabase-js](https://www.npmjs.com/package/@supabase/supabase-js)**: ^2.57.4
 - **[@tanstack/react-query](https://www.npmjs.com/package/@tanstack/react-query)**: ^5.87.1
-- **[cannon-es](https://www.npmjs.com/package/cannon-es)**: ^0.20.0
+- **[astar-typescript](https://www.npmjs.com/package/astar-typescript)**: ^2.0.1
 - **[class-variance-authority](https://www.npmjs.com/package/class-variance-authority)**: ^0.7.0
 - **[clsx](https://www.npmjs.com/package/clsx)**: ^2.1.1
-- **[easystarjs](https://www.npmjs.com/package/easystarjs)**: ^0.4.4
 - **[framer-motion](https://www.npmjs.com/package/framer-motion)**: ^12.23.12
 - **[gsap](https://www.npmjs.com/package/gsap)**: ^3.13.0
 - **[immer](https://www.npmjs.com/package/immer)**: ^10.1.3
 - **[lucide-react](https://www.npmjs.com/package/lucide-react)**: ^0.474.0
-- **[matter-js](https://www.npmjs.com/package/matter-js)**: ^0.20.0
 - **[next-themes](https://www.npmjs.com/package/next-themes)**: ^0.4.6
 - **[next](https://www.npmjs.com/package/next)**: 15.5.2
-- **[phaser](https://www.npmjs.com/package/phaser)**: ^3.90.0
 - **[pixi.js](https://www.npmjs.com/package/pixi.js)**: ^8.12.0
+- **[planck.js](https://www.npmjs.com/package/planck.js)**: ^0.3.28
 - **[react-dom](https://www.npmjs.com/package/react-dom)**: 19.1.0
 - **[react](https://www.npmjs.com/package/react)**: 19.1.0
 - **[rot-js](https://www.npmjs.com/package/rot-js)**: ^2.2.1
@@ -58,8 +60,8 @@
 
 - **[@eslint/eslintrc](https://www.npmjs.com/package/@eslint/eslintrc)**: ^3
 - **[@tailwindcss/postcss](https://www.npmjs.com/package/@tailwindcss/postcss)**: ^4
-- **[@types/matter-js](https://www.npmjs.com/package/@types/matter-js)**: ^0.20.0
 - **[@types/node](https://www.npmjs.com/package/@types/node)**: ^20
+- **[@types/planck](https://www.npmjs.com/package/@types/planck)**: ^0.3.22
 - **[@types/react-dom](https://www.npmjs.com/package/@types/react-dom)**: ^19
 - **[@types/react](https://www.npmjs.com/package/@types/react)**: ^19
 - **[@types/three](https://www.npmjs.com/package/@types/three)**: ^0.180.0

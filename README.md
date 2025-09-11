@@ -107,3 +107,19 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Leaderboard for Mini Game (Supabase)
+
+The homepage mini-game can store scores in Supabase and render a top-10 leaderboard.
+
+- Environment variables (see `.env.example`):
+  - `NEXT_PUBLIC_SUPABASE_URL`
+  - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY`
+
+- Database setup: run `scripts/supabase_leaderboard.sql` in the Supabase SQL editor for your project.
+
+- API routes exposed by this app:
+  - `GET /api/leaderboard` → returns `{ entries: { id, player_name, score, created_at }[] }`
+  - `POST /api/leaderboard` with JSON body `{ name: string, score: number }`
+
+Row Level Security is enabled in the script with public read and insert policies (with input checks). Adjust to your security needs if you require auth.
