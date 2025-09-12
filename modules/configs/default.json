@@ -177,6 +177,7 @@
   },
   "conventions": {
     "coreValues": [
+      "Use <Link> from 'next/link' or useRouter from 'next/router' for navigation instead of <a> tags for internal links.",
       "Use App Router (app directory) instead of Pages Router (pages directory)",
       "Do not use Supabase admin, use client only, with credentials of NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY in the .env file.",
       "**Expressive modern UI/UX**: The design should be clean, modern, and visually appealing, utilizing contemporary UI/UX principles.",
