@@ -1,0 +1,206 @@
+{
+  "keep": {
+    "dependencies": [
+      "@supabase/supabase-js",
+      "lucide-react",
+      "next",
+      "react",
+      "react-dom"
+    ],
+    "devDependencies": [
+      "@eslint/eslintrc",
+      "@tailwindcss/postcss",
+      "@types/node",
+      "@types/react",
+      "@types/react-dom",
+      "@typescript-eslint/eslint-plugin",
+      "@typescript-eslint/parser",
+      "@vitest/eslint-plugin",
+      "@vitest/ui",
+      "autoprefixer",
+      "eslint",
+      "eslint-config-next",
+      "jsdom",
+      "postcss",
+      "tailwindcss",
+      "tailwindcss-animate",
+      "typescript",
+      "vitest"
+    ]
+  },
+  "move": [
+    {
+      "name": "tailwindcss-animate",
+      "from": "dependencies",
+      "to": "devDependencies"
+    }
+  ],
+  "remove": [
+    {
+      "name": "@supabase/ssr",
+      "from": "dependencies"
+    },
+    {
+      "name": "@tanstack/react-query",
+      "from": "dependencies"
+    },
+    {
+      "name": "class-variance-authority",
+      "from": "dependencies"
+    },
+    {
+      "name": "clsx",
+      "from": "dependencies"
+    },
+    {
+      "name": "framer-motion",
+      "from": "dependencies"
+    },
+    {
+      "name": "immer",
+      "from": "dependencies"
+    },
+    {
+      "name": "next-themes",
+      "from": "dependencies"
+    },
+    {
+      "name": "tailwind-merge",
+      "from": "dependencies"
+    },
+    {
+      "name": "zustand",
+      "from": "dependencies"
+    },
+    {
+      "name": "@react-three/drei",
+      "from": "dependencies"
+    },
+    {
+      "name": "@react-three/fiber",
+      "from": "dependencies"
+    },
+    {
+      "name": "@react-three/rapier",
+      "from": "dependencies"
+    },
+    {
+      "name": "@pixi/react",
+      "from": "dependencies"
+    },
+    {
+      "name": "astar-typescript",
+      "from": "dependencies"
+    },
+    {
+      "name": "gsap",
+      "from": "dependencies"
+    },
+    {
+      "name": "pixi.js",
+      "from": "dependencies"
+    },
+    {
+      "name": "planck",
+      "from": "dependencies"
+    },
+    {
+      "name": "rot-js",
+      "from": "dependencies"
+    },
+    {
+      "name": "seedrandom",
+      "from": "dependencies"
+    },
+    {
+      "name": "simplex-noise",
+      "from": "dependencies"
+    },
+    {
+      "name": "stats.js",
+      "from": "dependencies"
+    },
+    {
+      "name": "three",
+      "from": "dependencies"
+    },
+    {
+      "name": "three-pathfinding",
+      "from": "dependencies"
+    },
+    {
+      "name": "use-sound",
+      "from": "dependencies"
+    },
+    {
+      "name": "yuka",
+      "from": "dependencies"
+    },
+    {
+      "name": "@vitest/coverage-v8",
+      "from": "devDependencies"
+    },
+    {
+      "name": "tsx",
+      "from": "devDependencies"
+    },
+    {
+      "name": "@types/three",
+      "from": "devDependencies"
+    }
+  ],
+  "unlistedUsed": [],
+  "details": {
+    "used": [
+      "@supabase/supabase-js",
+      "lucide-react",
+      "next",
+      "react"
+    ],
+    "usedDev": [],
+    "scriptsKeep": [
+      "eslint",
+      "next",
+      "typescript",
+      "vitest"
+    ],
+    "configKeepDev": [
+      "@eslint/eslintrc",
+      "@tailwindcss/postcss",
+      "@typescript-eslint/eslint-plugin",
+      "@typescript-eslint/parser",
+      "@vitest/eslint-plugin",
+      "autoprefixer",
+      "eslint-config-next",
+      "postcss",
+      "tailwindcss",
+      "tailwindcss-animate"
+    ],
+    "peers": [
+      "@edge-runtime/vm",
+      "@opentelemetry/api",
+      "@playwright/test",
+      "@types/debug",
+      "@types/node",
+      "@types/react",
+      "@typescript-eslint/parser",
+      "@vitest/browser",
+      "@vitest/ui",
+      "babel-plugin-react-compiler",
+      "eslint",
+      "happy-dom",
+      "jiti",
+      "jsdom",
+      "postcss",
+      "react",
+      "react-dom",
+      "sass",
+      "tailwindcss",
+      "typescript",
+      "vitest"
+    ],
+    "tsPaths": [
+      "@/"
+    ]
+  }
+}

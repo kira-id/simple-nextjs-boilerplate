@@ -67,11 +67,6 @@
       "mainUse": "Resolving conflicts in Tailwind CSS class names",
       "docs": "https://github.com/dcastil/tailwind-merge#readme"
     },
-    "tailwindcss-animate": {
-      "version": "^1.0.7",
-      "mainUse": "Adding animation utilities to Tailwind CSS",
-      "docs": "https://github.com/jamiebuilds/tailwindcss-animate#readme"
-    },
     "zustand": {
       "version": "^5.0.8",
       "mainUse": "Managing global application state",
@@ -159,6 +154,11 @@
       "mainUse": "Utility-first CSS framework",
       "docs": "https://tailwindcss.com/docs/installation"
     },
+    "tailwindcss-animate": {
+      "version": "^1.0.7",
+      "mainUse": "Adding animation utilities to Tailwind CSS",
+      "docs": "https://github.com/jamiebuilds/tailwindcss-animate#readme"
+    },
     "tsx": {
       "version": "^4.19.2",
       "mainUse": "TypeScript execution environment",
@@ -177,6 +177,7 @@
   },
   "conventions": {
     "coreValues": [
+      "Implement a responsive, mobile-friendly design for the web app. It should be for all screen sizes.",
       "Use <Link> from 'next/link' or useRouter from 'next/router' for navigation instead of <a> tags for internal links.",
       "Use App Router (app directory) instead of Pages Router (pages directory)",
       "Do not use Supabase admin, use client only, with credentials of NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY in the .env file.",
