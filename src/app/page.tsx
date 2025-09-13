@@ -371,14 +371,7 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <footer className="mt-16 border-t border-gray-200/60 py-8 text-center text-xs text-gray-500 dark:border-white/10 dark:text-gray-400">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <p>
-            © {new Date().getFullYear()} {profile.name}. Built with Next.js and Tailwind. No external images —
-            gradients and shapes are procedurally generated.
-          </p>
-        </div>
-      </footer>
+      {/* Footer moved to global layout */}
     </main>
   );
 }

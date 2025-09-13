@@ -39,6 +39,20 @@ const eslintConfig = [
       ...pluginTs.configs.recommended.rules,
     },
   },
+  // Disallow importing server-only code into UI folders
+  {
+    files: [
+      "src/components/**/*.{ts,tsx}",
+      "src/features/**/ui/**/*.{ts,tsx}",
+      "src/ui/**/*.{ts,tsx}",
+    ],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { patterns: ["@server/*"] },
+      ],
+    },
+  },
   // Vitest linting
   {
     files: ["**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "**/*.spec.tsx"],

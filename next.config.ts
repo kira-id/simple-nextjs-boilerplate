@@ -11,9 +11,22 @@ if (rawBasePath && rawBasePath !== "/") {
 }
 
 const nextConfig: NextConfig = {
-  /* config options here */
   basePath,
-  allowedDevOrigins: ['*'],  // TODO
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '**.supabase.co',
+        pathname: '/storage/v1/object/public/**',
+      },
+      {
+        protocol: 'https',
+        hostname: '**.vercel.app',
+        pathname: '/**',
+      },
+    ],
+  },
+  allowedDevOrigins: ['*'], // TODO: tighten if you add middleware/CORS
 };
 
 export default nextConfig;

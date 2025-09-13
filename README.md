@@ -1,125 +1,131 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Kira4i Next.js Scaffold
+
+This repository is a scaffold/boilerplate for building web apps with Next.js. It gives you a clean starting point with sensible defaults, a small set of utilities, and optional modules you can enable as your needs grow.
+
+Key goals:
+- Fast start with the App Router, TypeScript, and Tailwind CSS v4.
+- Clear conventions in one place (CONVENTIONS.md) generated from module configs.
+- Optional feature packs (e.g., gamedev) that can be toggled via scripts.
+- A route manifest generator used by the XML sitemap and the footer.
+
+## Tech Stack
+
+- Next.js 15 (App Router) with Turbopack dev
+- React 19
+- TypeScript 5
+- Tailwind CSS v4 via `@tailwindcss/postcss` + `autoprefixer`
+- ESLint 9 (flat config) with TypeScript and Vitest plugins
+- Vitest 3 (test runner)
+- `@supabase/supabase-js` client helper (SSR‑safe anon key)
+- `lucide-react` icons
+
+Note: Additional libraries appear in CONVENTIONS.md because they are part of the default guidance. They are only added to `package.json` when you enable the corresponding module(s).
 
 ## Getting Started
 
-First, run the development server:
+Prereqs
+- Node 18+ recommended
+- pnpm (preferred). The repo’s conventions assume pnpm.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Setup
+1) Install deps
+   - `pnpm install`
+2) Configure env (see `.env.example`)
+   - `cp .env.example .env.local`
+   - Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY`
+   - Optional: set `NEXT_PUBLIC_BASE_PATH` if deploying under a subpath (e.g. `/my-app`)
+3) Generate route manifest (required once after clone)
+   - `node scripts/generate-routes.mjs`
+   - This creates `src/lib/routes.generated.ts` and ensures `public/robots.txt` has a Sitemap line.
+4) Start dev server
+   - `pnpm dev`
+   - Open http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Project entry points
+- App shell: `src/app/layout.tsx`
+- Home page: `src/app/page.tsx`
+- Styles: `src/app/globals.css` (Tailwind v4)
+- Supabase server client: `src/server/supabase/client.ts`
+- Footer (uses generated links): `src/components/Footer.tsx`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `pnpm dev` — Run Next.js dev server (Turbopack)
+- `pnpm build` — Production build
+- `pnpm start` — Start production server
+- `pnpm lint` — ESLint (flat config) over TS/TSX
+- `pnpm typecheck` — TypeScript type check
+- `pnpm test` / `pnpm test:run` / `pnpm test:ui` / `pnpm test:coverage` — Vitest
+- `pnpm generate-conventions` — Rebuild CONVENTIONS.md from enabled modules
+- `pnpm enable-module <name>` / `pnpm disable-module <name>` — Toggle module dependencies
+- `pnpm enable-gamedev` / `pnpm disable-gamedev` — Convenience wrappers for the `gamedev` module
 
-## Supabase Integration
+Utility (manual):
+- `node scripts/generate-routes.mjs` — Generate `src/lib/routes.generated.ts` and update `public/robots.txt`
 
-This project is ready for Supabase integration with support for all Supabase features:
+## Environment
 
-- **Database**: PostgreSQL database with type-safe queries
-- **Authentication**: Email/password and OAuth authentication
-- **Realtime**: Real-time data updates with WebSocket connections
-- **Storage**: File storage with public and private access controls
+Required
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY`
 
-### Setup
+Optional
+- `NEXT_PUBLIC_BASE_PATH` or `BASE_PATH` — e.g. `/kira4i` when deploying under a subpath
+- `NEXT_PUBLIC_SITE_URL` or `SITE_URL` — used by the route generator for absolute sitemap URLs
 
-1. Create a Supabase project at [https://supabase.com](https://supabase.com)
-2. Copy your project URL and API keys
-3. Add them to your `.env.local` file:
+Security note
+- This scaffold uses the Supabase publishable (anon) key on the server side, with Row Level Security expected to protect data. Do not use the service role key here.
 
-```env
-NEXT_PUBLIC_SUPABASE_URL=your-supabase-project-url
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY=your-supabase-anon-key
-SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
-```
+## Routes, Sitemap, and Footer Links
 
-### Usage
+- `scripts/generate-routes.mjs` scans static routes in `src/app` and `src/pages`, merges any `public/sitemap-extra.json`, writes `src/lib/routes.generated.ts`, and ensures `public/robots.txt` contains a `Sitemap:` line.
+- `src/app/sitemap.ts` uses the generated manifest to serve `/sitemap.xml`.
+- `src/components/Footer.tsx` imports `footerLinks` from the generated file to render a small footer nav.
+- If you see a compile error about `routes.generated.ts` missing, run the generator once after checkout.
 
-See `src/lib/supabase/README.md` for detailed usage instructions.
+## Modules & Conventions
 
-## Game Development Support
+- Module configs live in `modules/configs/*.json`.
+- Enabling a module appends its dependencies to `package.json` and regenerates `CONVENTIONS.md`.
+- The `default` module is always included for baseline guidance.
 
-This project includes optional game development capabilities that can be enabled when needed:
+Examples
+- Enable gamedev pack: `pnpm enable-gamedev`
+- Disable gamedev pack: `pnpm disable-gamedev`
+- Regenerate conventions manually: `pnpm generate-conventions`
 
-- **2D Game Engines**: Phaser 3 for full-featured 2D games
-- **3D Libraries**: Three.js with React integration
-- **Physics Engines**: Matter.js for 2D physics
-- **Audio Libraries**: Howler.js and Tone.js for sound
-- **Animation Libraries**: GSAP and Framer Motion
-- **Utilities**: Pathfinding, AI, procedural generation tools
+## Project Notes
 
-### Enabling Game Development
+- This repository is a scaffold—replace the example home page and content with your app.
+- UI uses Tailwind CSS v4 and avoids external images; visual elements are procedurally styled.
+- Use App Router for new pages (`src/app/...`). The Pages Router stub exists only for compatibility.
 
-To enable game development dependencies:
+## Repository Structure (high level)
 
-```bash
-pnpm enable-gamedev
-```
+- `src/app` — App Router pages and route files (e.g., `sitemap.ts`)
+- `src/components` — Reusable global UI primitives (aliased as `@ui/*`)
+- `src/features/<feature>/` — Feature slices
+  - `ui/` — RSC by default; mark client parts with `'use client'`
+  - `server/` — server actions/services; put `import 'server-only'` at the top
+  - `lib/` — pure helpers for the feature
+- `src/server/` — Cross-cutting server-only code (aliased as `@server/*`)
+  - `supabase/` — server client and auth helpers
+  - `services/` — domain-agnostic services
+- `src/lib` — Environment-agnostic helpers (e.g., generated `routes.generated.ts`)
+- `src/sql` — Raw SQL files (aliased as `@sql/*`)
+- `modules/configs` — Module definitions (`default.json`, `gamedev.json`)
+- `scripts` — Utilities (`generate-routes.mjs`, `enable/disable-module.sh`, `generate-conventions.sh`, `prune-deps.js`)
+- `public` — Static assets and `robots.txt`
 
-To disable game development dependencies:
+Path aliases (tsconfig `paths`): `@features/*`, `@server/*`, `@ui/*`, `@lib/*`, `@sql/*`.
 
-```bash
-pnpm disable-gamedev
-```
+## FAQ
 
-### Managing Modules and Conventions
+- The conventions list mentions libraries that aren’t installed?
+  - Expected. They are part of the guidance. Only enabled modules add packages to `package.json`.
+- How do I prune unused deps?
+  - `node scripts/prune-deps.js` (dry-run). Review `prune-deps.report.json` and `package.pruned.json`. Use `--apply` to write changes (will back up `package.json`).
 
-The project uses a modular system for managing dependencies and conventions:
+---
 
-- Core project conventions are always included in `CONVENTIONS.md`
-- Additional module conventions are combined into `CONVENTIONS.md` when modules are enabled
-- Qwen context files are automatically managed based on enabled modules
-
-You can enable or disable modules as needed:
-
-```bash
-# Enable game development module
-pnpm enable-gamedev
-
-# Disable game development module
-pnpm disable-gamedev
-
-# Toggle game development conventions only (without dependencies)
-pnpm toggle-qwen-gamedev
-```
-
-See `@instructions/module-management.md` for detailed usage instructions.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-## Leaderboard for Mini Game (Supabase)
-
-The homepage mini-game can store scores in Supabase and render a top-10 leaderboard.
-
-- Environment variables (see `.env.example`):
-  - `NEXT_PUBLIC_SUPABASE_URL`
-  - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY`
-
-- Database setup: run `scripts/supabase_leaderboard.sql` in the Supabase SQL editor for your project.
-
-- API routes exposed by this app:
-  - `GET /api/leaderboard` → returns `{ entries: { id, player_name, score, created_at }[] }`
-  - `POST /api/leaderboard` with JSON body `{ name: string, score: number }`
-
-Row Level Security is enabled in the script with public read and insert policies (with input checks). Adjust to your security needs if you require auth.
+Happy hacking! If anything is unclear or you want this scaffold to include more batteries by default, open an issue or enable the relevant module.

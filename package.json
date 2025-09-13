@@ -16,7 +16,11 @@
     "disable-module": "bash scripts/disable-module.sh",
     "enable-gamedev": "bash scripts/enable-module.sh gamedev",
     "disable-gamedev": "bash scripts/disable-module.sh gamedev",
-    "generate-conventions": "bash scripts/generate-conventions.sh"
+    "generate-conventions": "bash scripts/generate-conventions.sh",
+    "sitemap": "node scripts/generate-routes.mjs",
+    "prebuild": "node scripts/generate-routes.mjs",
+    "vercel:pull": "bash scripts/vercel-pull.sh",
+    "deploy:vercel": "bash scripts/vercel-deploy.sh"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",

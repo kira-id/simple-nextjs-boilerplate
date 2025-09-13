@@ -185,7 +185,14 @@
       "**Minimize pages**: Make as if it is a single page application, only make routing if necessary.",
       "**Hyperlinks-oriented**: Use hyperlinks to connect related content and provide easy navigation.",
       "**Maximize the use of libraries**: Use as many libraries as possible to make the code more efficient and effective.",
-      "Always put sql files in the @sql folder."
+      "Always put sql files in the @sql folder.",
+      "Organize feature code under src/features/<feature> with ui/, server/, and lib/ subfolders.",
+      "Global UI primitives live in @ui/* (src/components). Keep them presentational and reusable.",
+      "Server-only code lives in @server/* (src/server/**). Place `import 'server-only'` at the top of those files.",
+      "Client components must NOT import @server/* (ESLint enforces this in UI folders).",
+      "Prefer Server Components; add 'use client' only when interactivity/state is required.",
+      "Keep App Router pages (src/app) lean; route shells only. Feature UI lives under src/features.",
+      "Use path aliases: @features/*, @server/*, @ui/*, @lib/*, @sql/* for clear boundaries."
     ]
   }
 }
