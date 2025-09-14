@@ -6,8 +6,9 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint src --ext .ts,.tsx,.js,.jsx --cache --cache-location node_modules/.cache/eslint",
-    "lint:fix": "eslint src --ext .ts,.tsx,.js,.jsx --fix --cache --cache-location node_modules/.cache/eslint",
+    "lint": "eslint src --ext .ts,.tsx --cache --cache-location node_modules/.cache/eslint",
+    "lint:fix": "eslint src --ext .ts,.tsx --fix --cache --cache-location node_modules/.cache/eslint",
+    "lint:changed": "bash -lc 'BASE=\"$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null || echo HEAD~1)\"; FILES=\"$(git diff --name-only --diff-filter=ACMRTUXB \"$BASE\" -- | rg ^src/ | rg '\\.(ts|tsx)$' || true)\"; if [ -n \"$FILES\" ]; then echo \"Linting changed files since $BASE:\n$FILES\"; eslint --cache --cache-location node_modules/.cache/eslint $FILES; else echo \"No changed TS files in src\"; fi'",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "stylelint": "stylelint \"**/*.css\"",
@@ -62,7 +63,7 @@
       "stylelint --fix",
       "prettier --write"
     ],
-    "src/**/*.{js,jsx,ts,tsx}": [
+    "src/**/*.{ts,tsx}": [
       "eslint --fix --cache --cache-location node_modules/.cache/eslint"
     ],
     "*.{ts,tsx}": [

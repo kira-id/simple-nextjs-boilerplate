@@ -51,3 +51,6 @@ next-env.d.ts
 
 # enabled modules tracking
 .enabled-modules
+
+# husky (ignore generated internals, keep hooks)
+.husky/_
