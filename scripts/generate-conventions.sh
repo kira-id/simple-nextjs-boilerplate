@@ -105,32 +105,7 @@ echo "" >> "$OUTPUT_FILE"
 rm "$TEMP_LIBS"
 rm "$TEMP_UNIQUE"
 
-# Add devDependencies section
-echo "## Development Dependencies" >> "$OUTPUT_FILE"
-echo "" >> "$OUTPUT_FILE"
-
-# Create temporary files for devDependencies
-TEMP_DEV_DEPS=$(mktemp)
-TEMP_DEV_UNIQUE=$(mktemp)
-
-# Collect devDependencies from all modules to process
-for module_name in "${MODULES_TO_PROCESS[@]}"; do
-  module_config="modules/configs/${module_name}.json"
-  if [ -f "$module_config" ]; then
-    if jq -e '.devDependencies | length > 0' "$module_config" > /dev/null; then
-      jq -r '.devDependencies | to_entries[] | "- **[\(.key)](https://www.npmjs.com/package/\(.key))**: \(.value.version)"' "$module_config" >> "$TEMP_DEV_DEPS"
-    fi
-  fi
-done
-
-# Sort and remove duplicates
-sort "$TEMP_DEV_DEPS" | uniq > "$TEMP_DEV_UNIQUE"
-cat "$TEMP_DEV_UNIQUE" >> "$OUTPUT_FILE"
-echo "" >> "$OUTPUT_FILE"
-
-# Clean up temporary files
-rm "$TEMP_DEV_DEPS"
-rm "$TEMP_DEV_UNIQUE"
+# Note: Development Dependencies section intentionally omitted per repository guidelines
 
 # Add detailed library information for all modules that have it
 for module_name in "${MODULES_TO_PROCESS[@]}"; do

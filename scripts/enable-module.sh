@@ -29,18 +29,28 @@ echo "Enabling module: $MODULE_NAME"
 
 # Read module dependencies and extract just the version numbers
 if jq -e '.dependencies | length > 0' "$MODULE_CONFIG" > /dev/null; then
-  # Create a temporary object with just package names and versions
+  # Build an object of desired deps (name -> version) from module config
   DEPS=$(jq -r '.dependencies | to_entries | map({key: .key, value: .value.version}) | from_entries' "$MODULE_CONFIG")
-  echo "Adding dependencies to package.json..."
-  jq --argjson deps "$DEPS" '.dependencies += $deps' package.json > package.json.tmp && mv package.json.tmp package.json
+  echo "Adding dependencies to package.json (preserve existing versions)..."
+  # Merge only missing deps; keep existing versions if already present
+  jq --argjson deps "$DEPS" '
+    .dependencies = (.dependencies // {})
+    | .dependencies as $cur
+    | .dependencies += ($deps | with_entries(select(.key as $k | ($cur | has($k)) | not)))
+  ' package.json > package.json.tmp && mv package.json.tmp package.json
 fi
 
 # Read module devDependencies and extract just the version numbers
 if jq -e '.devDependencies | length > 0' "$MODULE_CONFIG" > /dev/null; then
-  # Create a temporary object with just package names and versions
+  # Build an object of desired devDeps (name -> version) from module config
   DEV_DEPS=$(jq -r '.devDependencies | to_entries | map({key: .key, value: .value.version}) | from_entries' "$MODULE_CONFIG")
-  echo "Adding devDependencies to package.json..."
-  jq --argjson deps "$DEV_DEPS" '.devDependencies += $deps' package.json > package.json.tmp && mv package.json.tmp package.json
+  echo "Adding devDependencies to package.json (preserve existing versions)..."
+  # Merge only missing devDeps; keep existing versions if already present
+  jq --argjson deps "$DEV_DEPS" '
+    .devDependencies = (.devDependencies // {})
+    | .devDependencies as $cur
+    | .devDependencies += ($deps | with_entries(select(.key as $k | ($cur | has($k)) | not)))
+  ' package.json > package.json.tmp && mv package.json.tmp package.json
 fi
 
 # Generate combined conventions file

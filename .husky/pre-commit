@@ -1,5 +1,25 @@
 #!/usr/bin/env sh
 
-# Run linters on staged files
-pnpm exec lint-staged
+# Exit on error and print commands as they run
+set -x
 
+# Generate sitemap before commit
+pnpm sitemap
+
+# Ensure modules from .enabled-modules are applied before commit
+bash scripts/enable-from-list.sh
+
+# Keep conventions sitemap up to date on commit
+pnpm generate-conventions
+
+# Stage generated files so they are included in the commit
+# Ignore if a file doesn't exist yet
+git add -f -- CONVENTIONS.md src/lib/routes.generated.ts public/robots.txt 2>/dev/null || true
+
+# Prune dependencies and apply changes to package.json
+pnpm prune-deps
+# Stage updated package.json if changed
+git add -f package.json 2>/dev/null || true
+
+# Run lint-staged to format/lint staged files
+pnpm exec lint-staged

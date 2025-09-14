@@ -6,9 +6,10 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint src --ext .ts,.tsx --cache --cache-location node_modules/.cache/eslint",
-    "lint:fix": "eslint src --ext .ts,.tsx --fix --cache --cache-location node_modules/.cache/eslint",
-    "lint:changed": "bash -lc 'BASE=\"$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null || echo HEAD~1)\"; FILES=\"$(git diff --name-only --diff-filter=ACMRTUXB \"$BASE\" -- | rg ^src/ | rg '\\.(ts|tsx)$' || true)\"; if [ -n \"$FILES\" ]; then echo \"Linting changed files since $BASE:\n$FILES\"; eslint --cache --cache-location node_modules/.cache/eslint $FILES; else echo \"No changed TS files in src\"; fi'",
+    "lint": "eslint src --ext .ts,.tsx --cache --cache-location node_modules/.cache/eslint --cache-strategy content",
+    "lint:fix": "eslint src --ext .ts,.tsx --fix --cache --cache-location node_modules/.cache/eslint --cache-strategy content",
+    "lint:ci": "eslint src --ext .ts,.tsx --max-warnings=0",
+    "lint:changed": "bash -lc 'BASE=\"$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null || echo HEAD~1)\"; FILES=\"$(git diff --name-only --diff-filter=ACMRTUXB \"$BASE\" -- | rg ^src/ | rg '\\.(ts|tsx)$' || true)\"; if [ -n \"$FILES\" ]; then echo \"Linting changed files since $BASE:\n$FILES\"; eslint --cache --cache-location node_modules/.cache/eslint --cache-strategy content $FILES; else echo \"No changed TS files in src\"; fi'",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "stylelint": "stylelint \"**/*.css\"",
@@ -18,6 +19,7 @@
     "disable-module": "bash scripts/disable-module.sh",
     "enable-gamedev": "bash scripts/enable-module.sh gamedev",
     "disable-gamedev": "bash scripts/disable-module.sh gamedev",
+    "prune-deps": "node scripts/prune-deps.js --apply",
     "generate-conventions": "bash scripts/generate-conventions.sh",
     "sitemap": "node scripts/generate-routes.mjs",
     "prebuild": "node scripts/generate-routes.mjs",
@@ -53,7 +55,9 @@
     "prettier": "^3.6.2",
     "stylelint": "^16.24.0",
     "stylelint-config-standard": "^39.0.0",
-    "stylelint-config-tailwindcss": "^1.0.0"
+    "stylelint-config-tailwindcss": "^1.0.0",
+    "@types/three": "^0.180.0",
+    "tsx": "^4.19.2"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,md,json,yml,yaml}": [
@@ -64,7 +68,7 @@
       "prettier --write"
     ],
     "src/**/*.{ts,tsx}": [
-      "eslint --fix --cache --cache-location node_modules/.cache/eslint"
+      "eslint --fix --cache --cache-location node_modules/.cache/eslint --cache-strategy content"
     ],
     "*.{ts,tsx}": [
       "bash -lc 'pnpm typecheck'"
