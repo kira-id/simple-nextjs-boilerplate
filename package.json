@@ -6,12 +6,13 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "vitest",
-    "test:run": "vitest run",
-    "test:ui": "vitest --ui",
-    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src --ext .ts,.tsx,.js,.jsx --cache --cache-location node_modules/.cache/eslint",
+    "lint:fix": "eslint src --ext .ts,.tsx,.js,.jsx --fix --cache --cache-location node_modules/.cache/eslint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "stylelint": "stylelint \"**/*.css\"",
+    "stylelint:fix": "stylelint \"**/*.css\" --fix",
+    "typecheck": "tsc --noEmit --incremental -p tsconfig.json",
     "enable-module": "bash scripts/enable-module.sh",
     "disable-module": "bash scripts/disable-module.sh",
     "enable-gamedev": "bash scripts/enable-module.sh gamedev",
@@ -20,7 +21,8 @@
     "sitemap": "node scripts/generate-routes.mjs",
     "prebuild": "node scripts/generate-routes.mjs",
     "vercel:pull": "bash scripts/vercel-pull.sh",
-    "deploy:vercel": "bash scripts/vercel-deploy.sh"
+    "deploy:vercel": "bash scripts/vercel-deploy.sh",
+    "prepare": "husky"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",
@@ -37,17 +39,35 @@
     "@types/react-dom": "^19",
     "@typescript-eslint/eslint-plugin": "^8.22.0",
     "@typescript-eslint/parser": "^8.22.0",
-    "@vitest/eslint-plugin": "^1.1.25",
-    "@vitest/ui": "^3.0.4",
     "autoprefixer": "^10.4.21",
     "eslint": "^9",
     "eslint-config-next": "15.5.2",
     "jsdom": "^26.0.0",
     "postcss": "^8.5.6",
     "tailwindcss": "^4",
+    "tailwindcss-animate": "^1.0.7",
     "typescript": "^5",
-    "vitest": "^3.0.4",
-    "tailwindcss-animate": "^1.0.7"
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.6",
+    "prettier": "^3.6.2",
+    "stylelint": "^16.24.0",
+    "stylelint-config-standard": "^39.0.0",
+    "stylelint-config-tailwindcss": "^1.0.0"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,md,json,yml,yaml}": [
+      "prettier --write"
+    ],
+    "**/*.css": [
+      "stylelint --fix",
+      "prettier --write"
+    ],
+    "src/**/*.{js,jsx,ts,tsx}": [
+      "eslint --fix --cache --cache-location node_modules/.cache/eslint"
+    ],
+    "*.{ts,tsx}": [
+      "bash -lc 'pnpm typecheck'"
+    ]
   },
   "packageManager": "pnpm@10.15.1+sha512.34e538c329b5553014ca8e8f4535997f96180a1d0f614339357449935350d924e22f8614682191264ec33d1462ac21561aff97f6bb18065351c162c7e8f6de67"
 }

@@ -109,21 +109,6 @@
       "mainUse": "TypeScript parser for ESLint",
       "docs": "https://typescript-eslint.io/"
     },
-    "@vitest/coverage-v8": {
-      "version": "^3.0.4",
-      "mainUse": "Code coverage for Vitest using V8",
-      "docs": "https://vitest.dev/guide/coverage.html"
-    },
-    "@vitest/eslint-plugin": {
-      "version": "^1.1.25",
-      "mainUse": "ESLint plugin for Vitest",
-      "docs": "https://www.npmjs.com/package/@vitest/eslint-plugin"
-    },
-    "@vitest/ui": {
-      "version": "^3.0.4",
-      "mainUse": "UI for Vitest testing",
-      "docs": "https://vitest.dev/guide/ui.html"
-    },
     "autoprefixer": {
       "version": "^10",
       "mainUse": "Adds vendor prefixes to CSS using Browserslist",
@@ -169,10 +154,23 @@
       "mainUse": "Typed superset of JavaScript",
       "docs": "https://www.typescriptlang.org/"
     },
-    "vitest": {
-      "version": "^3.0.4",
-      "mainUse": "Next generation testing framework",
-      "docs": "https://vitest.dev/"
+    "husky": {
+      "version": "^9.1.7"
+    },
+    "lint-staged": {
+      "version": "^16.1.6"
+    },
+    "prettier": {
+      "version": "^3.6.2"
+    },
+    "stylelint": {
+      "version": "^16.24.0"
+    },
+    "stylelint-config-standard": {
+      "version": "^39.0.0"
+    },
+    "stylelint-config-tailwindcss": {
+      "version": "^1.0.0"
     }
   },
   "conventions": {
@@ -192,7 +190,11 @@
       "Client components must NOT import @server/* (ESLint enforces this in UI folders).",
       "Prefer Server Components; add 'use client' only when interactivity/state is required.",
       "Keep App Router pages (src/app) lean; route shells only. Feature UI lives under src/features.",
-      "Use path aliases: @features/*, @server/*, @ui/*, @lib/*, @sql/* for clear boundaries."
+      "Use path aliases: @features/*, @server/*, @ui/*, @lib/*, @sql/* for clear boundaries.",
+      "Theming: edit HSL tokens in src/app/globals.css (:root for light, .dark for dark).",
+      "Tailwind maps tokens in src/tailwind.config.mjs; add a new color mapping only when introducing a new CSS variable.",
+      "Switch theme by toggling <html class=\\\"dark\\\">; components should use token-based colors (hsl(var(--...))).",
+      "Code with best practices: TypeScript strict mode, prefer small pure functions and explicit return types, avoid 'any', validate inputs and handle errors explicitly, ensure a11y (semantic HTML, labels, focus states), be performance-aware (memoization, useCallback/useMemo, Suspense/streaming), follow security hygiene (no secrets client-side, validate env, sanitize/escape), keep linting/formatting enforced (ESLint + Prettier), and add focused tests where they provide value."
     ]
   }
 }

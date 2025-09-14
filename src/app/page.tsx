@@ -7,8 +7,7 @@ const profile = {
   links: {
     github: "https://github.com/samkoesnadi",
     medium: "https://medium.com/@samuel.koesnadi",
-    linkedin:
-      "https://www.linkedin.com/in/samkoesnadi/",
+    linkedin: "https://www.linkedin.com/in/samkoesnadi/",
     email: "mailto:hello@samkoesnadi.com",
     website: "https://samkoesnadi.github.io",
   },
@@ -29,14 +28,7 @@ const profile = {
       "Speech/Audio",
       "Evaluation & Benchmarks",
     ],
-    engineering: [
-      "Python",
-      "TensorFlow",
-      "PyTorch",
-      "CUDA basics",
-      "API design",
-      "CI/CD",
-    ],
+    engineering: ["Python", "TensorFlow", "PyTorch", "CUDA basics", "API design", "CI/CD"],
     mlops: [
       "Containers",
       "Model serving",
@@ -52,36 +44,28 @@ const profile = {
       name: "DDPG‑tf2",
       blurb:
         "Deep Deterministic Policy Gradient in TensorFlow 2 with classic control examples and training utilities.",
-      links: [
-        { href: "https://github.com/samkoesnadi/DDPG-tf2", label: "GitHub" },
-      ],
+      links: [{ href: "https://github.com/samkoesnadi/DDPG-tf2", label: "GitHub" }],
       stack: ["TensorFlow 2", "Gym", "RL"],
     },
     {
       name: "GLOW‑tf2",
       blurb:
         "Normalizing‑flow generative model (GLOW) with sampling and checkpoints implemented in TF2.",
-      links: [
-        { href: "https://github.com/samkoesnadi/GLOW-tf2", label: "GitHub" },
-      ],
+      links: [{ href: "https://github.com/samkoesnadi/GLOW-tf2", label: "GitHub" }],
       stack: ["TF2", "Generative", "Flows"],
     },
     {
       name: "image2source‑tf2",
       blurb:
         "From UI screenshot to HTML/CSS using an EfficientNet encoder and Transformer decoder.",
-      links: [
-        { href: "https://github.com/samkoesnadi/image2source-tf2", label: "GitHub" },
-      ],
+      links: [{ href: "https://github.com/samkoesnadi/image2source-tf2", label: "GitHub" }],
       stack: ["EfficientNet", "Transformer", "Vision"],
     },
     {
       name: "Pali‑AI (Mobile)",
       blurb:
         "Offline AI chat app (Flutter) with image input powered by lightweight vision‑language models.",
-      links: [
-        { href: "https://github.com/samkoesnadi/pali-ai", label: "GitHub" },
-      ],
+      links: [{ href: "https://github.com/samkoesnadi/pali-ai", label: "GitHub" }],
       stack: ["Flutter", "On‑device", "VLM"],
     },
   ],
@@ -94,7 +78,15 @@ const profile = {
   ],
 };
 
-function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+function Section({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <section id={id} className="scroll-mt-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -225,7 +217,9 @@ export default function HomePage() {
                   <div className="text-center">
                     <div className="mx-auto mb-4 size-24 rounded-xl bg-gradient-to-br from-blue-500 via-fuchsia-500 to-emerald-400 shadow" />
                     <p className="text-sm text-gray-600 dark:text-gray-300">Procedural avatar</p>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">No external assets used</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
+                      No external assets used
+                    </p>
                   </div>
                 </div>
               </div>
@@ -237,7 +231,9 @@ export default function HomePage() {
       <Section id="skills" title="Skills">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Card>
-            <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">Machine Learning</h3>
+            <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+              Machine Learning
+            </h3>
             <div className="mt-3 flex flex-wrap gap-2">
               {profile.skills.ml.map((s) => (
                 <Chip key={s}>{s}</Chip>
@@ -277,8 +273,12 @@ export default function HomePage() {
             <Card key={p.name}>
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">{p.name}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-gray-700 dark:text-gray-300">{p.blurb}</p>
+                  <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">
+                    {p.name}
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+                    {p.blurb}
+                  </p>
                 </div>
                 <Star className="size-5 text-blue-500/80" />
               </div>
@@ -309,7 +309,9 @@ export default function HomePage() {
             <Card key={w.href}>
               <div className="flex items-start justify-between">
                 <div>
-                  <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">{w.title}</h3>
+                  <h3 className="text-base font-semibold text-gray-900 dark:text-gray-100">
+                    {w.title}
+                  </h3>
                   <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{w.where}</p>
                 </div>
                 <BookOpen className="size-5 text-fuchsia-500/80" />
@@ -326,7 +328,7 @@ export default function HomePage() {
           ))}
         </div>
         <div className="mt-4 text-sm">
-          More at {" "}
+          More at{" "}
           <a className="underline decoration-dotted underline-offset-4" href={profile.links.medium}>
             {profile.links.medium}
           </a>
@@ -340,7 +342,10 @@ export default function HomePage() {
               <Mail className="size-5 text-blue-500/80" />
               <div>
                 <div className="text-sm font-semibold">Email</div>
-                <a className="text-sm text-blue-700 underline dark:text-blue-400" href={profile.links.email}>
+                <a
+                  className="text-sm text-blue-700 underline dark:text-blue-400"
+                  href={profile.links.email}
+                >
                   {profile.links.email.replace("mailto:", "")}
                 </a>
               </div>
@@ -351,7 +356,10 @@ export default function HomePage() {
               <Github className="size-5 text-gray-900/80 dark:text-gray-100/80" />
               <div>
                 <div className="text-sm font-semibold">GitHub</div>
-                <a className="text-sm text-blue-700 underline dark:text-blue-400" href={profile.links.github}>
+                <a
+                  className="text-sm text-blue-700 underline dark:text-blue-400"
+                  href={profile.links.github}
+                >
                   {profile.links.github}
                 </a>
               </div>
@@ -362,7 +370,10 @@ export default function HomePage() {
               <Linkedin className="size-5 text-sky-600/80" />
               <div>
                 <div className="text-sm font-semibold">LinkedIn</div>
-                <a className="text-sm text-blue-700 underline dark:text-blue-400" href={profile.links.linkedin}>
+                <a
+                  className="text-sm text-blue-700 underline dark:text-blue-400"
+                  href={profile.links.linkedin}
+                >
                   {profile.links.linkedin}
                 </a>
               </div>
@@ -371,7 +382,14 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* Footer moved to global layout */}
+      <footer className="mt-16 border-t border-gray-200/60 py-8 text-center text-xs text-gray-500 dark:border-white/10 dark:text-gray-400">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <p>
+            © {new Date().getFullYear()} — Built with Next.js. No external images; gradients and
+            shapes are procedurally generated.
+          </p>
+        </div>
+      </footer>
     </main>
   );
 }

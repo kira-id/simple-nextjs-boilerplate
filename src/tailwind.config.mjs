@@ -1,9 +1,7 @@
 /**
  * Tailwind CSS v4 configuration (ESM)
- * In v4, do not specify `content` globs; class detection is automatic via
- * the PostCSS plugin `@tailwindcss/postcss`.
+ * Minimal setup: extend a few theme tokens and register tailwindcss-animate.
  */
-
 import animate from 'tailwindcss-animate';
 
 export default {
@@ -72,3 +70,4 @@ export default {
   },
   plugins: [animate],
 };
+

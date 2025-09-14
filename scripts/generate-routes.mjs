@@ -28,6 +28,8 @@ const OUT_DIR = path.join(ROOT, 'src', 'lib');
 const OUT_FILE = path.join(OUT_DIR, 'routes.generated.ts');
 const PUBLIC_DIR = path.join(ROOT, 'public');
 const ROBOTS_FILE = path.join(PUBLIC_DIR, 'robots.txt');
+// HTML sitemap page path to avoid clashing with Next metadata sitemap.xml
+const HTML_SITEMAP_PATH = process.env.HTML_SITEMAP_PATH || '/site-map';
 
 /** Utility: ensure directory exists */
 function ensureDir(p) {
@@ -252,7 +254,7 @@ function markFooterEntries(routes) {
     if (!r) return false;
     if (r.path === '/api' || r.path.startsWith('/api/')) return false;
     if (r.path === '/404' || r.path === '/500') return false;
-    if (r.path === '/sitemap') return true; // always allow sitemap
+    if (r.path === HTML_SITEMAP_PATH) return true; // always allow HTML sitemap
     const depth = r.path.split('/').filter(Boolean).length;
     return depth <= 1; // top-level pages are preferred
   };
@@ -289,12 +291,12 @@ function markFooterEntries(routes) {
     }
   }
 
-  // Ensure /sitemap present
-  if (!seen.has('/sitemap')) {
-    const si = routes.find((x) => x.path === '/sitemap');
+  // Ensure HTML sitemap page is present
+  if (!seen.has(HTML_SITEMAP_PATH)) {
+    const si = routes.find((x) => x.path === HTML_SITEMAP_PATH);
     if (si) {
       chosen.push(si);
-      seen.add('/sitemap');
+      seen.add(HTML_SITEMAP_PATH);
     }
   }
 
@@ -374,7 +376,7 @@ function main() {
   const extraRoutes = discoverExtraRoutes();
 
   // Built-in: include HTML sitemap page path preemptively
-  const builtin = [/** @type {RouteEntry} */({ path: '/sitemap', label: 'Sitemap', section: 'About', priority: 0.4, changeFrequency: 'monthly' })];
+  const builtin = [/** @type {RouteEntry} */({ path: HTML_SITEMAP_PATH, label: 'Sitemap', section: 'About', priority: 0.4, changeFrequency: 'monthly' })];
 
   let routes = mergeRoutes(appRoutes, pagesRoutes, extraRoutes, builtin);
 

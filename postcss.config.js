@@ -3,8 +3,8 @@
 
 module.exports = {
   plugins: {
-    '@tailwindcss/postcss': {},
+    // Point Tailwind to the relocated config inside `src/`
+    "@tailwindcss/postcss": { config: "./src/tailwind.config.mjs" },
     autoprefixer: {},
   },
 };
-

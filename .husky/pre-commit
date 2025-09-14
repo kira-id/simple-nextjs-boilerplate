@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+
+# Run linters on staged files
+pnpm exec lint-staged
+

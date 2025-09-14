@@ -1,0 +1,67 @@
+model = "gpt-5"
+model_provider = "openai"
+approval_policy = "on-request"
+sandbox_mode = "read-only"
+disable_response_storage = false
+mcp_servers = {}
+project_doc_max_bytes = 32768
+profiles = {}
+file_opener = "vscode"
+tui = {}
+hide_agent_reasoning = false
+show_raw_agent_reasoning = false
+model_reasoning_effort = "medium"
+model_reasoning_summary = "auto"
+model_supports_reasoning_summaries = false
+chatgpt_base_url = "https://chatgpt.com/backend-api/"
+experimental_use_exec_command_tool = false
+use_experimental_reasoning_summary = false
+responses_originator_header_internal_override = "codex_cli_rs"
+projects = {}
+preferred_auth_method = "chatgpt"
+disable_paste_burst = false
+
+[shell_environment_policy]
+inherit = "all"
+ignore_default_excludes = false
+exclude = []
+set = {}
+include_only = []
+experimental_use_profile = false
+
+[sandbox_workspace_write]
+writable_roots = []
+network_access = false
+exclude_tmpdir_env_var = false
+exclude_slash_tmp = false
+
+[model_providers.openai]
+name = "OpenAI"
+wire_api = "responses"
+query_params = {}
+http_headers = { version = "" }
+request_max_retries = 4
+stream_max_retries = 5
+stream_idle_timeout_ms = 300000
+requires_openai_auth = true
+
+[model_providers.openai.env_http_headers]
+"OpenAI-Organization" = "OPENAI_ORGANIZATION"
+"OpenAI-Project" = "OPENAI_PROJECT"
+
+[model_providers."gpt-oss"]
+name = "gpt-oss"
+base_url = "http://localhost:11434/v1"
+wire_api = "chat"
+query_params = {}
+request_max_retries = 4
+stream_max_retries = 5
+stream_idle_timeout_ms = 300000
+requires_openai_auth = false
+
+[history]
+persistence = "save-all"
+
+[tools]
+web_search = false
+view_image = true

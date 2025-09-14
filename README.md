@@ -3,10 +3,11 @@
 This repository is a scaffold/boilerplate for building web apps with Next.js. It gives you a clean starting point with sensible defaults, a small set of utilities, and optional modules you can enable as your needs grow.
 
 Key goals:
+
 - Fast start with the App Router, TypeScript, and Tailwind CSS v4.
 - Clear conventions in one place (CONVENTIONS.md) generated from module configs.
 - Optional feature packs (e.g., gamedev) that can be toggled via scripts.
-- A route manifest generator used by the XML sitemap and the footer.
+- A route manifest generator used by the XML sitemap.
 
 ## Tech Stack
 
@@ -24,29 +25,31 @@ Note: Additional libraries appear in CONVENTIONS.md because they are part of the
 ## Getting Started
 
 Prereqs
+
 - Node 18+ recommended
 - pnpm (preferred). The repo’s conventions assume pnpm.
 
 Setup
-1) Install deps
+
+1. Install deps
    - `pnpm install`
-2) Configure env (see `.env.example`)
+2. Configure env (see `.env.example`)
    - `cp .env.example .env.local`
    - Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY`
    - Optional: set `NEXT_PUBLIC_BASE_PATH` if deploying under a subpath (e.g. `/my-app`)
-3) Generate route manifest (required once after clone)
+3. Generate route manifest (required once after clone)
    - `node scripts/generate-routes.mjs`
    - This creates `src/lib/routes.generated.ts` and ensures `public/robots.txt` has a Sitemap line.
-4) Start dev server
+4. Start dev server
    - `pnpm dev`
    - Open http://localhost:3000
 
 Project entry points
+
 - App shell: `src/app/layout.tsx`
 - Home page: `src/app/page.tsx`
 - Styles: `src/app/globals.css` (Tailwind v4)
 - Supabase server client: `src/server/supabase/client.ts`
-- Footer (uses generated links): `src/components/Footer.tsx`
 
 ## Scripts
 
@@ -61,26 +64,29 @@ Project entry points
 - `pnpm enable-gamedev` / `pnpm disable-gamedev` — Convenience wrappers for the `gamedev` module
 
 Utility (manual):
+
 - `node scripts/generate-routes.mjs` — Generate `src/lib/routes.generated.ts` and update `public/robots.txt`
 
 ## Environment
 
 Required
+
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY`
 
 Optional
+
 - `NEXT_PUBLIC_BASE_PATH` or `BASE_PATH` — e.g. `/kira4i` when deploying under a subpath
 - `NEXT_PUBLIC_SITE_URL` or `SITE_URL` — used by the route generator for absolute sitemap URLs
 
 Security note
+
 - This scaffold uses the Supabase publishable (anon) key on the server side, with Row Level Security expected to protect data. Do not use the service role key here.
 
-## Routes, Sitemap, and Footer Links
+## Routes and Sitemap
 
 - `scripts/generate-routes.mjs` scans static routes in `src/app` and `src/pages`, merges any `public/sitemap-extra.json`, writes `src/lib/routes.generated.ts`, and ensures `public/robots.txt` contains a `Sitemap:` line.
 - `src/app/sitemap.ts` uses the generated manifest to serve `/sitemap.xml`.
-- `src/components/Footer.tsx` imports `footerLinks` from the generated file to render a small footer nav.
 - If you see a compile error about `routes.generated.ts` missing, run the generator once after checkout.
 
 ## Modules & Conventions
@@ -90,6 +96,7 @@ Security note
 - The `default` module is always included for baseline guidance.
 
 Examples
+
 - Enable gamedev pack: `pnpm enable-gamedev`
 - Disable gamedev pack: `pnpm disable-gamedev`
 - Regenerate conventions manually: `pnpm generate-conventions`

@@ -3,7 +3,6 @@ import { fileURLToPath } from "url";
 import { FlatCompat } from "@eslint/eslintrc";
 import pluginTs from "@typescript-eslint/eslint-plugin";
 import tsParser from "@typescript-eslint/parser";
-import pluginVitest from "@vitest/eslint-plugin";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -20,16 +19,22 @@ const eslintConfig = [
       ".next/**",
       "out/**",
       "build/**",
+      ".turbo/**",
+      "coverage/**",
       "next-env.d.ts",
+      "**/*.d.ts",
     ],
   },
   // TypeScript and JavaScript linting
   {
-    files: ["**/*.ts", "**/*.tsx"],
+    // Restrict linting to the application source for speed
+    files: ["src/**/*.{ts,tsx,js,jsx}"],
     languageOptions: {
       parser: tsParser,
       parserOptions: {
-        project: "./tsconfig.json",
+        // Avoid type-aware linting for speed; rely on `tsc --noEmit` instead
+        ecmaVersion: "latest",
+        sourceType: "module",
       },
     },
     plugins: {
@@ -51,22 +56,6 @@ const eslintConfig = [
         "error",
         { patterns: ["@server/*"] },
       ],
-    },
-  },
-  // Vitest linting
-  {
-    files: ["**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "**/*.spec.tsx"],
-    plugins: {
-      vitest: pluginVitest,
-    },
-    rules: {
-      ...pluginVitest.configs.recommended.rules,
-      "vitest/expect-expect": "off",
-    },
-    languageOptions: {
-      globals: {
-        ...pluginVitest.environments.env.globals,
-      },
     },
   },
 ];
