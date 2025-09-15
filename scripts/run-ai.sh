@@ -1,17 +1,22 @@
 #!/bin/bash
 
 # Script to run codex AI with a prompt
-# Usage: ./run-ai.sh "your prompt here"
+# Usage: ./run-ai.sh                       # Interactive: type prompt lines, Enter after last, Ctrl+D to end
+#        ./run-ai.sh <<EOF                  # Here-document for multi-line
+#        your multi-line prompt here
+#        EOF
+#        # Or pipe: echo -e "line1\nline2" | ./run-ai.sh
 
-# Check if prompt is provided
-if [ $# -eq 0 ]; then
+# Read prompt from stdin (interactive or piped)
+if [ -t 0 ]; then
+    echo "Enter your multi-line prompt (press Enter after last line, then Ctrl+D to end):"
+fi
+PROMPT=$(cat)
+if [ -z "$PROMPT" ]; then
     echo "Error: No prompt provided."
-    echo "Usage: $0 \"your prompt here\""
+    echo "Usage: See script comments for examples."
     exit 1
 fi
-
-PROMPT="$1"
-
 # Set CODEX_HOME
 export CODEX_HOME="$(git rev-parse --show-toplevel)/.codex"
 
@@ -42,8 +47,8 @@ fi
 echo "Initializing git repository in src..."
 git init
 
-echo "Running codex with prompt: $PROMPT"
-codex exec --full-auto "$PROMPT"
+echo "Running codex with prompt:"
+codex exec --full-auto "$PROMPT"  # Quotes preserve newlines
 
 echo "Cleaning up git repository..."
 # Safety check: ensure we're still in src and .git exists

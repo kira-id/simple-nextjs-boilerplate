@@ -2,8 +2,8 @@
 # Organized for better readability and maintainability
 
 # Core Model Configuration
-model = "openrouter/sonoma-sky-alpha"
-# model = "x-ai/grok-code-fast-1"
+# model = "openrouter/sonoma-sky-alpha"
+model = "x-ai/grok-code-fast-1"
 # review_model = "x-ai/grok-code-fast-1"
 model_provider = "openrouter"
 preferred_auth_method = "apikey"
