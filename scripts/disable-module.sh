@@ -50,7 +50,7 @@ fi
 
 # Generate combined conventions file
 echo "Generating combined conventions..."
-./scripts/generate-conventions.sh
+bash ./scripts/generate-conventions.sh
 
 # Remove module from enabled modules list
 sed -i "/^$MODULE_NAME$/d" .enabled-modules

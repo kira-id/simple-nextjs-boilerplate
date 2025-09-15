@@ -1,8 +1,11 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-**/.codex
-!**/.codex/config.toml
+.mcp-kira.lock
+
+**/.codex/*
+!**/.codex/config.toml.raw
 !**/.codex/config.toml.example
+!**/.codex/mcp_server.ts
 
 logs
 .aider*

@@ -17,8 +17,6 @@ if [ -z "$PROMPT" ]; then
     echo "Usage: See script comments for examples."
     exit 1
 fi
-# Set CODEX_HOME
-export CODEX_HOME="$(git rev-parse --show-toplevel)/.codex"
 
 # Check if we're in a git repo
 if ! git rev-parse --git-dir > /dev/null 2>&1; then
@@ -26,8 +24,31 @@ if ! git rev-parse --git-dir > /dev/null 2>&1; then
     exit 1
 fi
 
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+export CODEX_HOME="${REPO_ROOT}/.codex"
 # Get the original directory
 ORIGINAL_DIR="$(pwd)"
+
+# Set env variables for Codex and MCP servers
+export PROJECT_ROOT="${ORIGINAL_DIR}"
+
+# Preflight: log critical envs (mask API key)
+echo "PROJECT_ROOT=${PROJECT_ROOT}"
+if [ -n "${OPENROUTER_API_KEY:-}" ]; then
+    echo "OPENROUTER_API_KEY=**** set"
+else
+    echo "Warning: OPENROUTER_API_KEY is not set. OpenRouter requests will fail."
+fi
+
+echo "Generating .codex/config.toml from raw template..."
+if [ ! -f .codex/config.toml.raw ]; then
+    echo "Error: .codex/config.toml.raw not found."
+    cd "$ORIGINAL_DIR"
+    exit 1
+fi
+cp .codex/config.toml.raw .codex/config.toml
+sed -i "s|\${PROJECT_ROOT}|${PROJECT_ROOT}|g" .codex/config.toml
+echo ".codex/config.toml generated."
 
 # Change to src directory
 if [ ! -d "src" ]; then

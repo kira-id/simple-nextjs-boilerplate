@@ -5,4 +5,4 @@ pip install pre-commit
 
 pnpm prepare
 
-pnpm install -g @mako10k/mcp-shell-server
+pnpm install -g @modelcontextprotocol/sdk zod child_process path util

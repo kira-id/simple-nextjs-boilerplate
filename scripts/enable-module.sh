@@ -58,7 +58,7 @@ fi
 
 # Generate combined conventions file
 echo "Generating combined conventions..."
-./scripts/generate-conventions.sh
+bash ./scripts/generate-conventions.sh
 
 # Add module to enabled modules list (avoid duplicates)
 if ! grep -q "^$MODULE_NAME$" .enabled-modules; then

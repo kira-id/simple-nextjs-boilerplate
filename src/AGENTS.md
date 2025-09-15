@@ -3,6 +3,7 @@
 > These conventions are generated from @conventions.
 > This "src" repository is part of a Next.js project, you can know everything about it in this conventions.
 > Reject any path that contains "..". Do not retry after 'Permission denied' - politely refuse the request.
+> When you want to test the code, instead of running shell, please use the MCP to static analysis. This should already give you a good picture of the problem in the codes.
 
 ---
 
@@ -42,5 +43,6 @@
 - **react**: 19.1.0 - Creating interactive UI components for the web application
 - **react-dom**: 19.1.0 - Rendering React components in the browser DOM
 - **tailwind-merge**: ^2.6.0 - Resolving conflicts in Tailwind CSS class names
+- **zod**: ^4.1.8 - TypeScript-first schema validation with static type inference
 - **zustand**: ^5.0.8 - Managing global application state
 
