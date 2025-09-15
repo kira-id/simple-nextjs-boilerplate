@@ -1,7 +1,6 @@
 # Project Conventions
 
-> These conventions are generated from @modules/configs.
-> Use pnpm.
+> These conventions are generated from @conventions.
 
 ## Core Values (Mandatory)
 
@@ -21,25 +20,22 @@
 - Prefer Server Components; add 'use client' only when interactivity/state is required.
 - Keep App Router pages (app) lean; route shells only. Feature UI lives under features.
 - Use path aliases: @features/*, @server/*, @ui/*, @lib/*, @sql/* for clear boundaries.
-- Theming: edit HSL tokens in app/globals.css (:root for light, .dark for dark).
-- Tailwind maps tokens in tailwind.config.mjs; add a new color mapping only when introducing a new CSS variable.
-- Switch theme by toggling <html class=\"dark\">; components should use token-based colors (hsl(var(--...))).
 - Code with best practices: TypeScript strict mode, prefer small pure functions and explicit return types, avoid 'any', validate inputs and handle errors explicitly, ensure a11y (semantic HTML, labels, focus states), be performance-aware (memoization, useCallback/useMemo, Suspense/streaming), follow security hygiene (no secrets client-side, validate env, sanitize/escape), keep linting/formatting enforced (ESLint + Prettier), and add focused tests where they provide value.
 
-## Core Libraries
+## Available Libraries to Use
 
-- **[@supabase/ssr](https://www.npmjs.com/package/@supabase/ssr)**: ^0.7.0
-- **[@supabase/supabase-js](https://www.npmjs.com/package/@supabase/supabase-js)**: ^2.57.4
-- **[@tanstack/react-query](https://www.npmjs.com/package/@tanstack/react-query)**: ^5.87.1
-- **[class-variance-authority](https://www.npmjs.com/package/class-variance-authority)**: ^0.7.0
-- **[clsx](https://www.npmjs.com/package/clsx)**: ^2.1.1
-- **[framer-motion](https://www.npmjs.com/package/framer-motion)**: ^12.23.12
-- **[immer](https://www.npmjs.com/package/immer)**: ^10.1.3
-- **[lucide-react](https://www.npmjs.com/package/lucide-react)**: ^0.474.0
-- **[next-themes](https://www.npmjs.com/package/next-themes)**: ^0.4.6
-- **[next](https://www.npmjs.com/package/next)**: 15.5.2
-- **[react-dom](https://www.npmjs.com/package/react-dom)**: 19.1.0
-- **[react](https://www.npmjs.com/package/react)**: 19.1.0
-- **[tailwind-merge](https://www.npmjs.com/package/tailwind-merge)**: ^2.6.0
-- **[zustand](https://www.npmjs.com/package/zustand)**: ^5.0.8
+- **@supabase/ssr**: ^0.7.0 - Handling server-side rendering with Supabase authentication
+- **@supabase/supabase-js**: ^2.57.4 - Handling backend services including database, authentication, and storage
+- **@tanstack/react-query**: ^5.87.1 - Managing server state and data fetching with caching
+- **class-variance-authority**: ^0.7.0 - Creating reusable component variants with consistent styling
+- **clsx**: ^2.1.1 - Conditionally combining CSS class names
+- **framer-motion**: ^12.23.12 - Creating complex UI animations and transitions
+- **immer**: ^10.1.3 - Simplifying immutable state updates in complex reducers
+- **lucide-react**: ^0.474.0 - Providing SVG icons for UI components
+- **next**: 15.5.2 - Building the main web application with server-side rendering and API routes
+- **next-themes**: ^0.4.6 - Managing light and dark theme switching in the application
+- **react**: 19.1.0 - Creating interactive UI components for the web application
+- **react-dom**: 19.1.0 - Rendering React components in the browser DOM
+- **tailwind-merge**: ^2.6.0 - Resolving conflicts in Tailwind CSS class names
+- **zustand**: ^5.0.8 - Managing global application state
 

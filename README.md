@@ -91,7 +91,7 @@ Security note
 
 ## Modules & Conventions
 
-- Module configs live in `modules/configs/*.json`.
+- Module configs live in `conventions/*.json`.
 - Enabling a module appends its dependencies to `package.json` and regenerates `CONVENTIONS.md`.
 - The `default` module is always included for baseline guidance.
 
@@ -120,7 +120,7 @@ Examples
   - `services/` — domain-agnostic services
 - `src/lib` — Environment-agnostic helpers (e.g., generated `routes.generated.ts`)
 - `src/sql` — Raw SQL files (aliased as `@sql/*`)
-- `modules/configs` — Module definitions (`default.json`, `gamedev.json`)
+- `conventions` — Module definitions (`default.json`, `gamedev.json`)
 - `scripts` — Utilities (`generate-routes.mjs`, `enable/disable-module.sh`, `generate-conventions.sh`, `prune-deps.js`)
 - `public` — Static assets and `robots.txt`
 

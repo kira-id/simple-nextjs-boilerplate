@@ -19,13 +19,12 @@ fi
 
 # Start with default conventions
 OUTPUT_FILE="CONVENTIONS.md"
-DEFAULT_CONFIG="modules/configs/default.json"
+DEFAULT_CONFIG="conventions/default.json"
 
 # Create initial file with project header and intro
 echo "# Project Conventions" > "$OUTPUT_FILE"
 echo "" >> "$OUTPUT_FILE"
-echo "> These conventions are generated from @modules/configs." >> "$OUTPUT_FILE"
-echo "> Use pnpm." >> "$OUTPUT_FILE"
+echo "> These conventions are generated from @conventions." >> "$OUTPUT_FILE"
 echo "" >> "$OUTPUT_FILE"
 
 # Function to check if a module is enabled
@@ -58,7 +57,7 @@ if [ $# -gt 0 ]; then
 else
   # Process all enabled modules
   MODULES_TO_PROCESS=()
-  for module_config in modules/configs/*.json; do
+  for module_config in conventions/*.json; do
     module_name=$(basename "$module_config" .json)
     if is_module_enabled "$module_config"; then
       MODULES_TO_PROCESS+=("$module_name")
@@ -68,7 +67,7 @@ fi
 
 # Collect core values from all modules to process
 for module_name in "${MODULES_TO_PROCESS[@]}"; do
-  module_config="modules/configs/${module_name}.json"
+  module_config="conventions/${module_name}.json"
   if [ -f "$module_config" ]; then
     if jq -e '.conventions.coreValues | length > 0' "$module_config" > /dev/null; then
       jq -r '.conventions.coreValues[] | "- \(.)"' "$module_config" >> "$OUTPUT_FILE"
@@ -79,7 +78,7 @@ done
 echo "" >> "$OUTPUT_FILE"
 
 # Combine all dependencies from specified or enabled modules
-echo "## Core Libraries" >> "$OUTPUT_FILE"
+echo "## Available Libraries to Use" >> "$OUTPUT_FILE"
 echo "" >> "$OUTPUT_FILE"
 
 # Create temporary files
@@ -88,10 +87,10 @@ TEMP_UNIQUE=$(mktemp)
 
 # Collect dependencies from all modules to process
 for module_name in "${MODULES_TO_PROCESS[@]}"; do
-  module_config="modules/configs/${module_name}.json"
+  module_config="conventions/${module_name}.json"
   if [ -f "$module_config" ]; then
     if jq -e '.dependencies | length > 0' "$module_config" > /dev/null; then
-      jq -r '.dependencies | to_entries[] | "- **[\(.key)](https://www.npmjs.com/package/\(.key))**: \(.value.version)"' "$module_config" >> "$TEMP_LIBS"
+      jq -r '.dependencies | to_entries[] | "- **\(.key)**: \(.value.version) - \(.value.mainUse)"' "$module_config" >> "$TEMP_LIBS"
     fi
   fi
 done
@@ -109,7 +108,7 @@ rm "$TEMP_UNIQUE"
 
 # Add detailed library information for all modules that have it
 for module_name in "${MODULES_TO_PROCESS[@]}"; do
-  module_config="modules/configs/${module_name}.json"
+  module_config="conventions/${module_name}.json"
   if [ -f "$module_config" ]; then
     # Add any additional conventions sections
     if jq -e '.conventions.engineChoiceGuidelines | length > 0' "$module_config" > /dev/null; then

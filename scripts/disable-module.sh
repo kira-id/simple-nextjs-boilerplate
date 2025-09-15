@@ -17,11 +17,11 @@ if ! command -v jq &> /dev/null; then
 fi
 
 # Check if module config exists
-MODULE_CONFIG="modules/configs/${MODULE_NAME}.json"
+MODULE_CONFIG="conventions/${MODULE_NAME}.json"
 if [ ! -f "$MODULE_CONFIG" ]; then
   echo "❌ Module configuration not found: $MODULE_CONFIG"
   echo "Available modules:"
-  ls modules/configs/*.json | xargs -n 1 basename | sed 's/\.json$//'
+  ls conventions/*.json | xargs -n 1 basename | sed 's/\.json$//'
   exit 1
 fi
 
