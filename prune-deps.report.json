@@ -61,10 +61,6 @@
       "from": "dependencies"
     },
     {
-      "name": "next-themes",
-      "from": "dependencies"
-    },
-    {
       "name": "tailwind-merge",
       "from": "dependencies"
     },

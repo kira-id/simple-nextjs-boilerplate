@@ -33,7 +33,6 @@
 - **immer**: ^10.1.3 - Simplifying immutable state updates in complex reducers
 - **lucide-react**: ^0.474.0 - Providing SVG icons for UI components
 - **next**: 15.5.2 - Building the main web application with server-side rendering and API routes
-- **next-themes**: ^0.4.6 - Managing light and dark theme switching in the application
 - **react**: 19.1.0 - Creating interactive UI components for the web application
 - **react-dom**: 19.1.0 - Rendering React components in the browser DOM
 - **tailwind-merge**: ^2.6.0 - Resolving conflicts in Tailwind CSS class names

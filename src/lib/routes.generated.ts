@@ -22,7 +22,7 @@ export const routes: RouteEntry[] = [
   path: "/",
   label: "Home",
   section: "Home",
-  lastModified: "2025-09-15T07:56:22.022Z",
+  lastModified: "2025-09-15T09:37:45.468Z",
   changeFrequency: "weekly",
   priority: 1,
   footer: true,

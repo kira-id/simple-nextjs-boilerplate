@@ -47,11 +47,6 @@
       "mainUse": "Building the main web application with server-side rendering and API routes",
       "docs": "https://nextjs.org/docs"
     },
-    "next-themes": {
-      "version": "^0.4.6",
-      "mainUse": "Managing light and dark theme switching in the application",
-      "docs": "https://github.com/pacocoursey/next-themes#readme"
-    },
     "react": {
       "version": "19.1.0",
       "mainUse": "Creating interactive UI components for the web application",
@@ -180,6 +175,7 @@
   },
   "conventions": {
     "coreValues": [
+      "Write codes at page.tsx by default, only create components if necessary.",
       "Implement a responsive, mobile-friendly design for the web app. It should be for all screen sizes.",
       "Use <Link> from 'next/link' or useRouter from 'next/router' for navigation instead of <a> tags for internal links.",
       "Use App Router (app directory) instead of Pages Router (pages directory)",

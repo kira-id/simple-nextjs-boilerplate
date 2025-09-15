@@ -4,7 +4,7 @@
  */
 import animate from 'tailwindcss-animate';
 
-export default {
+const config = {
   theme: {
     extend: {
       container: {
@@ -35,4 +35,6 @@ export default {
   },
   plugins: [animate],
 };
+
+export default config;
 
