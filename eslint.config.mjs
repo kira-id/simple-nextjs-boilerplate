@@ -9,11 +9,17 @@ let nextPlugin = null;
 let nextCoreRules = {};
 try {
   // eslint-disable-next-line n/no-unsupported-features/es-syntax
-  nextPlugin = (await import("@next/eslint-plugin-next")).default ?? (await import("@next/eslint-plugin-next"));
+  nextPlugin =
+    (await import("@next/eslint-plugin-next")).default ??
+    (await import("@next/eslint-plugin-next"));
   // Many plugins expose legacy configs; grab the rules if present
   // Fallback to empty if structure differs
   // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-  nextCoreRules = (nextPlugin && nextPlugin.configs && (nextPlugin.configs["core-web-vitals"]?.rules || nextPlugin.configs.recommended?.rules)) || {};
+  nextCoreRules =
+    (nextPlugin &&
+      nextPlugin.configs &&
+      (nextPlugin.configs["core-web-vitals"]?.rules || nextPlugin.configs.recommended?.rules)) ||
+    {};
 } catch {
   // Plugin not directly resolvable (e.g., hoisted under eslint-config-next). We'll fall back to FlatCompat below.
 }
@@ -80,10 +86,7 @@ const eslintConfig = [
       "src/ui/**/*.{ts,tsx}",
     ],
     rules: {
-      "no-restricted-imports": [
-        "error",
-        { patterns: ["@server/*"] },
-      ],
+      "no-restricted-imports": ["error", { patterns: ["@server/*"] }],
     },
   },
 ];

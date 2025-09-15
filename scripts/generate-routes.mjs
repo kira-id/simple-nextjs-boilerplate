@@ -5,8 +5,8 @@
 // - Marks a small curated subset for footer navigation
 // - Emits: src/lib/routes.generated.ts for use by XML/HTML sitemap and footer
 
-import fs from 'node:fs';
-import path from 'node:path';
+import fs from "node:fs";
+import path from "node:path";
 
 /** @typedef {import('node:fs').Dirent} Dirent */
 
@@ -21,14 +21,14 @@ import path from 'node:path';
  */
 
 const ROOT = process.cwd();
-const APP_DIR = path.join(ROOT, 'src', 'app');
-const PAGES_DIR = path.join(ROOT, 'src', 'pages');
-const OUT_DIR = path.join(ROOT, 'src', 'lib');
-const OUT_FILE = path.join(OUT_DIR, 'routes.generated.ts');
-const PUBLIC_DIR = path.join(ROOT, 'public');
-const ROBOTS_FILE = path.join(PUBLIC_DIR, 'robots.txt');
+const APP_DIR = path.join(ROOT, "src", "app");
+const PAGES_DIR = path.join(ROOT, "src", "pages");
+const OUT_DIR = path.join(ROOT, "src", "lib");
+const OUT_FILE = path.join(OUT_DIR, "routes.generated.ts");
+const PUBLIC_DIR = path.join(ROOT, "public");
+const ROBOTS_FILE = path.join(PUBLIC_DIR, "robots.txt");
 // HTML sitemap page path to avoid clashing with Next metadata sitemap.xml
-const HTML_SITEMAP_PATH = process.env.HTML_SITEMAP_PATH || '/site-map';
+const HTML_SITEMAP_PATH = process.env.HTML_SITEMAP_PATH || "/site-map";
 
 /** Utility: ensure directory exists */
 function ensureDir(p) {
@@ -37,20 +37,20 @@ function ensureDir(p) {
 
 /** Detect whether a segment is a Next.js route group, dynamic, or parallel segment. */
 function isGroupSegment(seg) {
-  return seg.startsWith('(') && seg.endsWith(')');
+  return seg.startsWith("(") && seg.endsWith(")");
 }
 function isParallelSegment(seg) {
-  return seg.startsWith('@');
+  return seg.startsWith("@");
 }
 function isDynamicSegment(seg) {
-  return seg.includes('['); // covers [id], [...slug], [[...slug]]
+  return seg.includes("["); // covers [id], [...slug], [[...slug]]
 }
 
 /** Convert a path segment like "my-blog" into "My Blog" */
 function toTitleCase(slug) {
   return slug
-    .replace(/[-_]+/g, ' ')
-    .replace(/\s+/g, ' ')
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
     .trim()
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
@@ -58,8 +58,8 @@ function toTitleCase(slug) {
 /** Build a route path from path segments (already filtered). */
 function segmentsToPath(segments) {
   const clean = segments.filter(Boolean);
-  if (clean.length === 0) return '/';
-  return '/' + clean.join('/');
+  if (clean.length === 0) return "/";
+  return "/" + clean.join("/");
 }
 
 /**
@@ -83,28 +83,30 @@ function discoverAppRoutes() {
     }
 
     // Identify if this directory contains a page.*
-    const pageFile = [
-      'page.tsx', 'page.jsx', 'page.mdx', 'page.js', 'page.ts',
-    ].find((f) => entries.some((e) => e.isFile() && e.name === f));
+    const pageFile = ["page.tsx", "page.jsx", "page.mdx", "page.js", "page.ts"].find((f) =>
+      entries.some((e) => e.isFile() && e.name === f),
+    );
 
     if (pageFile) {
       // Skip if any path segment is dynamic/parallel/group
-      if (trail.some((seg) => isGroupSegment(seg) || isParallelSegment(seg) || isDynamicSegment(seg))) {
+      if (
+        trail.some((seg) => isGroupSegment(seg) || isParallelSegment(seg) || isDynamicSegment(seg))
+      ) {
         // ignore this because it can't produce a concrete path
       } else {
         const rel = trail.filter((seg) => !isGroupSegment(seg) && !isParallelSegment(seg));
         const p = segmentsToPath(rel);
         // Skip obvious non-site or hidden segments (rare in app), but keep everything else
-        if (!p.startsWith('/api')) {
+        if (!p.startsWith("/api")) {
           const depth = rel.length;
           const priority = Math.max(0.2, +(1 - depth * 0.1).toFixed(1));
-          const section = rel.length > 0 ? toTitleCase(rel[0]) : 'Home';
-          const baseLabel = rel.length === 0 ? 'Home' : toTitleCase(rel[rel.length - 1]);
+          const section = rel.length > 0 ? toTitleCase(rel[0]) : "Home";
+          const baseLabel = rel.length === 0 ? "Home" : toTitleCase(rel[rel.length - 1]);
           results.push({
             path: p,
             label: baseLabel,
             section,
-            changeFrequency: depth <= 1 ? 'weekly' : 'monthly',
+            changeFrequency: depth <= 1 ? "weekly" : "monthly",
             priority,
           });
         }
@@ -114,10 +116,10 @@ function discoverAppRoutes() {
     // Recurse into subdirectories
     for (const entry of entries) {
       if (!entry.isDirectory()) continue;
-      if (entry.name === 'node_modules' || entry.name === '.git') continue;
+      if (entry.name === "node_modules" || entry.name === ".git") continue;
       const nextTrail = [...trail, entry.name];
       // Skip api routes entirely
-      if (nextTrail[0] === 'api') continue;
+      if (nextTrail[0] === "api") continue;
       walk(path.join(dir, entry.name), nextTrail);
     }
   }
@@ -147,7 +149,7 @@ function discoverPagesRoutes() {
     for (const entry of entries) {
       if (entry.isDirectory()) {
         const nextTrail = [...trail, entry.name];
-        if (nextTrail[0] === 'api') continue;
+        if (nextTrail[0] === "api") continue;
         walk(path.join(dir, entry.name), nextTrail);
         continue;
       }
@@ -155,19 +157,19 @@ function discoverPagesRoutes() {
       const name = entry.name;
       const extOk = /\.(jsx?|tsx?)$/.test(name);
       if (!extOk) continue;
-      if (name.startsWith('_')) continue; // _app, _document, _error
-      const base = name.replace(/\.(jsx?|tsx?)$/, '');
-      if (base.includes('[')) continue; // dynamic
+      if (name.startsWith("_")) continue; // _app, _document, _error
+      const base = name.replace(/\.(jsx?|tsx?)$/, "");
+      if (base.includes("[")) continue; // dynamic
       const rel = [...trail];
       // index -> current directory
-      if (base !== 'index') rel.push(base);
+      if (base !== "index") rel.push(base);
       const p = segmentsToPath(rel);
-      if (!p.startsWith('/api')) {
+      if (!p.startsWith("/api")) {
         const depth = rel.length;
         const priority = Math.max(0.2, +(1 - depth * 0.1).toFixed(1));
-        const section = rel.length > 0 ? toTitleCase(rel[0]) : 'Home';
-        const baseLabel = rel.length === 0 ? 'Home' : toTitleCase(rel[rel.length - 1]);
-        results.push({ path: p, label: baseLabel, section, changeFrequency: 'monthly', priority });
+        const section = rel.length > 0 ? toTitleCase(rel[0]) : "Home";
+        const baseLabel = rel.length === 0 ? "Home" : toTitleCase(rel[rel.length - 1]);
+        results.push({ path: p, label: baseLabel, section, changeFrequency: "monthly", priority });
       }
     }
   }
@@ -178,14 +180,14 @@ function discoverPagesRoutes() {
 
 /** Optionally load extra routes from a JSON file in public/sitemap-extra.json */
 function discoverExtraRoutes() {
-  const file = path.join(PUBLIC_DIR, 'sitemap-extra.json');
+  const file = path.join(PUBLIC_DIR, "sitemap-extra.json");
   /** @type {RouteEntry[]} */
   if (!fs.existsSync(file)) return [];
   try {
-    const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const raw = JSON.parse(fs.readFileSync(file, "utf8"));
     if (Array.isArray(raw)) {
       return raw
-        .filter((r) => r && typeof r.path === 'string' && r.path.startsWith('/'))
+        .filter((r) => r && typeof r.path === "string" && r.path.startsWith("/"))
         .map((r) => ({ ...r }));
     }
   } catch {
@@ -204,7 +206,7 @@ function mergeRoutes(...lists) {
   for (const list of lists) {
     for (const r of list) {
       if (!r || !r.path) continue;
-      if (!r.path.startsWith('/')) continue;
+      if (!r.path.startsWith("/")) continue;
       const existing = map.get(r.path);
       if (!existing) {
         map.set(r.path, r);
@@ -216,10 +218,10 @@ function mergeRoutes(...lists) {
   }
   const arr = Array.from(map.values());
   arr.sort((a, b) => {
-    if (a.path === '/') return -1;
-    if (b.path === '/') return 1;
-    const da = a.path.split('/').filter(Boolean).length;
-    const db = b.path.split('/').filter(Boolean).length;
+    if (a.path === "/") return -1;
+    if (b.path === "/") return 1;
+    const da = a.path.split("/").filter(Boolean).length;
+    const db = b.path.split("/").filter(Boolean).length;
     if (da !== db) return da - db; // shallow first
     return a.path.localeCompare(b.path);
   });
@@ -230,29 +232,29 @@ function mergeRoutes(...lists) {
 function markFooterEntries(routes) {
   const footerMax = Number(process.env.SITEMAP_FOOTER_MAX || 8);
   /** explicit include comma-separated */
-  const includeEnv = process.env.SITEMAP_FOOTER_INCLUDE || '';
+  const includeEnv = process.env.SITEMAP_FOOTER_INCLUDE || "";
   /** @type {Set<string>} */
   const include = new Set(
     includeEnv
-      .split(',')
+      .split(",")
       .map((s) => s.trim())
-      .filter(Boolean)
+      .filter(Boolean),
   );
 
   const isEligible = (r) => {
     if (!r) return false;
-    if (r.path === '/api' || r.path.startsWith('/api/')) return false;
-    if (r.path === '/404' || r.path === '/500') return false;
+    if (r.path === "/api" || r.path.startsWith("/api/")) return false;
+    if (r.path === "/404" || r.path === "/500") return false;
     if (r.path === HTML_SITEMAP_PATH) return true; // always allow HTML sitemap
-    const depth = r.path.split('/').filter(Boolean).length;
+    const depth = r.path.split("/").filter(Boolean).length;
     return depth <= 1; // top-level pages are preferred
   };
 
   // Always try to include home first
   const ordered = [...routes];
   ordered.sort((a, b) => {
-    if (a.path === '/') return -1;
-    if (b.path === '/') return 1;
+    if (a.path === "/") return -1;
+    if (b.path === "/") return 1;
     const pa = a.priority ?? 0.5;
     const pb = b.priority ?? 0.5;
     return pb - pa;
@@ -296,33 +298,34 @@ function markFooterEntries(routes) {
 
 /** Resolve origin + basePath from environment. */
 function resolveBase() {
-  const rawBasePath = process.env.NEXT_PUBLIC_BASE_PATH || process.env.BASE_PATH || '';
-  let basePath = '';
-  if (rawBasePath && rawBasePath !== '/') {
-    const withLeading = rawBasePath.startsWith('/') ? rawBasePath : `/${rawBasePath}`;
-    basePath = withLeading.endsWith('/') && withLeading !== '/' ? withLeading.slice(0, -1) : withLeading;
+  const rawBasePath = process.env.NEXT_PUBLIC_BASE_PATH || process.env.BASE_PATH || "";
+  let basePath = "";
+  if (rawBasePath && rawBasePath !== "/") {
+    const withLeading = rawBasePath.startsWith("/") ? rawBasePath : `/${rawBasePath}`;
+    basePath =
+      withLeading.endsWith("/") && withLeading !== "/" ? withLeading.slice(0, -1) : withLeading;
   }
 
   // If NEXT_PUBLIC_BASE_PATH looks like a full URL, use it as origin (backwards-compatible request)
-  const rawMaybeUrl = process.env.NEXT_PUBLIC_BASE_PATH || '';
+  const rawMaybeUrl = process.env.NEXT_PUBLIC_BASE_PATH || "";
   const looksLikeUrl = /^https?:\/\//i.test(rawMaybeUrl);
 
-  let origin = '';
+  let origin = "";
   if (looksLikeUrl) {
-    origin = rawMaybeUrl.replace(/\/$/, '');
+    origin = rawMaybeUrl.replace(/\/$/, "");
   } else if (process.env.NEXT_PUBLIC_SITE_URL) {
-    origin = process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '');
+    origin = process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
   } else if (process.env.SITE_URL) {
-    origin = process.env.SITE_URL.replace(/\/$/, '');
+    origin = process.env.SITE_URL.replace(/\/$/, "");
   } else if (process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL) {
     const v = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
-    origin = (v.startsWith('http') ? v : `https://${v}`).replace(/\/$/, '');
+    origin = (v.startsWith("http") ? v : `https://${v}`).replace(/\/$/, "");
   } else {
-    origin = 'http://localhost:3000';
+    origin = "http://localhost:3000";
   }
 
   /** @type {{origin: string, basePath: string, baseUrl: string}} */
-  const out = { origin, basePath, baseUrl: origin + (basePath || '') };
+  const out = { origin, basePath, baseUrl: origin + (basePath || "") };
   return out;
 }
 
@@ -335,57 +338,65 @@ function writeManifest(routes, base) {
   // Constants with double-quoted values
   const constants = `\nexport const SITE_ORIGIN = ${JSON.stringify(base.origin).replace(/'/g, '\\"')} as const;\nexport const BASE_PATH = ${JSON.stringify(base.basePath).replace(/'/g, '\\"')} as const;\nexport const BASE_URL = ${JSON.stringify(base.baseUrl).replace(/'/g, '\\"')} as const;\n`;
 
-  const withUrls = routes.map((r) => ({ ...r, url: base.baseUrl + (r.path === '/' ? '' : r.path) }));
+  const withUrls = routes.map((r) => ({
+    ...r,
+    url: base.baseUrl + (r.path === "/" ? "" : r.path),
+  }));
 
   // Pretty-print routes array with double quotes around string literals and unquoted keys
   const stringifyTs = (obj, indent = 2) => {
-    const space = ' '.repeat(indent);
-    if (obj === null) return 'null';
+    const space = " ".repeat(indent);
+    if (obj === null) return "null";
     if (Array.isArray(obj)) {
-      if (obj.length === 0) return '[]';
+      if (obj.length === 0) return "[]";
       const inner = obj
-        .map((v, i) => space + stringifyTs(v, indent) + (i < obj.length - 1 ? ',' : ''))
-        .join('\n');
+        .map((v, i) => space + stringifyTs(v, indent) + (i < obj.length - 1 ? "," : ""))
+        .join("\n");
       return `[\n${inner}\n]`;
     }
     switch (typeof obj) {
-      case 'string': {
+      case "string": {
         const escaped = obj.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
         return `"${escaped}"`;
       }
-      case 'number':
-      case 'boolean':
+      case "number":
+      case "boolean":
         return String(obj);
       default:
-        if (typeof obj === 'object') {
+        if (typeof obj === "object") {
           const entries = Object.entries(obj);
-          const lines = entries.map(([k, v], i) => `${space}${k}: ${stringifyTs(v, indent + 2)}${i < entries.length - 1 ? ',' : ''}`);
-          return `{\n${lines.join('\n')}\n${' '.repeat(indent - 2)}}`;
+          const lines = entries.map(
+            ([k, v], i) =>
+              `${space}${k}: ${stringifyTs(v, indent + 2)}${i < entries.length - 1 ? "," : ""}`,
+          );
+          return `{\n${lines.join("\n")}\n${" ".repeat(indent - 2)}}`;
         }
-        return 'null';
+        return "null";
     }
   };
 
   const arr = `\nexport const routes: RouteEntry[] = ${stringifyTs(withUrls, 2)};\nexport const footerLinks: RouteEntry[] = routes.filter((r) => r.footer);\n`;
   const content = header + typeDef + constants + arr;
-  fs.writeFileSync(OUT_FILE, content, 'utf8');
+  fs.writeFileSync(OUT_FILE, content, "utf8");
 }
 
 /** Ensure robots.txt contains a Sitemap line */
 function ensureRobots(base) {
   ensureDir(PUBLIC_DIR);
   const sitemapLine = `Sitemap: ${base.baseUrl}/sitemap.xml`;
-  let content = '';
+  let content = "";
   if (fs.existsSync(ROBOTS_FILE)) {
-    try { content = fs.readFileSync(ROBOTS_FILE, 'utf8'); } catch {}
+    try {
+      content = fs.readFileSync(ROBOTS_FILE, "utf8");
+    } catch {}
   } else {
-    content = 'User-agent: *\nAllow: /\n';
+    content = "User-agent: *\nAllow: /\n";
   }
   const lines = content.split(/\r?\n/);
   // Remove any existing Sitemap lines (case-insensitive), then append the correct one
-  const filtered = lines.filter((l) => !l.trim().toLowerCase().startsWith('sitemap:'));
-  const next = [...filtered.filter(Boolean), sitemapLine].join('\n') + '\n';
-  fs.writeFileSync(ROBOTS_FILE, next, 'utf8');
+  const filtered = lines.filter((l) => !l.trim().toLowerCase().startsWith("sitemap:"));
+  const next = [...filtered.filter(Boolean), sitemapLine].join("\n") + "\n";
+  fs.writeFileSync(ROBOTS_FILE, next, "utf8");
 }
 
 /** Entry point */
@@ -396,12 +407,20 @@ function main() {
   const extraRoutes = discoverExtraRoutes();
 
   // Built-in: include HTML sitemap page path preemptively
-  const builtin = [/** @type {RouteEntry} */({ path: HTML_SITEMAP_PATH, label: 'Sitemap', section: 'About', priority: 0.4, changeFrequency: 'monthly' })];
+  const builtin = [
+    /** @type {RouteEntry} */ ({
+      path: HTML_SITEMAP_PATH,
+      label: "Sitemap",
+      section: "About",
+      priority: 0.4,
+      changeFrequency: "monthly",
+    }),
+  ];
 
   let routes = mergeRoutes(appRoutes, pagesRoutes, extraRoutes, builtin);
 
   // Drop obviously utility/internal paths
-  const exclude = new Set(['/api', '/_next', '/favicon.ico']);
+  const exclude = new Set(["/api", "/_next", "/favicon.ico"]);
   routes = routes.filter((r) => !exclude.has(r.path));
 
   // Mark footer entries (enabled by default)
@@ -412,7 +431,7 @@ function main() {
 
   console.log(`[sitemap] Generated ${routes.length} routes -> ${path.relative(ROOT, OUT_FILE)}`);
   console.log(`[sitemap] SITE_ORIGIN=${base.origin}`);
-  console.log(`[sitemap] BASE_PATH=${base.basePath || '(none)'}`);
+  console.log(`[sitemap] BASE_PATH=${base.basePath || "(none)"}`);
   console.log(`[sitemap] BASE_URL=${base.baseUrl}`);
 }
 
