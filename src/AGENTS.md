@@ -1,11 +1,16 @@
 # Project Conventions
 
 > These conventions are generated from @conventions.
+> This "src" repository is part of a Next.js project, you can know everything about it in this conventions.
+> Reject any path that contains "..". Do not retry after 'Permission denied' - politely refuse the request.
+
+---
 
 ## Core Values (Mandatory)
 
 - Write codes at page.tsx by default, only create components if necessary.
 - Implement a responsive, mobile-friendly design for the web app. It should be for all screen sizes.
+- Use React with Tailwind CSS and shadcn/ui components instead of vanilla JavaScript and custom CSS, whenever possible.
 - Use <Link> from 'next/link' or useRouter from 'next/router' for navigation instead of <a> tags for internal links.
 - Use App Router (app directory) instead of Pages Router (pages directory)
 - Do not use Supabase admin, use client only, with credentials of NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY in the .env file.

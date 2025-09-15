@@ -8,6 +8,8 @@ model = "x-ai/grok-code-fast-1"
 model_provider = "openrouter"
 preferred_auth_method = "apikey"
 
+experimental_instructions_file = "AGENTS.md"
+
 # Performance and Token Usage Optimization
 disable_response_storage = true
 model_reasoning_summary = "none"
@@ -28,7 +30,50 @@ exclude_slash_tmp = true
 
 [shell_environment_policy]
 inherit = "none"
-include_only = []
+include_only = [
+  # Core POSIX
+  "PATH=/usr/bin:/bin",
+  "HOME=${CODEX_WORKSPACE}",
+  "PWD=${CODEX_WORKSPACE}",
+
+  # Stable locale & time
+  "LANG=C.UTF-8",
+  "LC_ALL=C.UTF-8",
+  "TZ=UTC",
+
+  # Non-interactive, no color escape spam
+  "TERM=dumb",
+  "PAGER=cat",
+  "LESS=-FRX",
+  "CLICOLOR=0",
+  "FORCE_COLOR=0",
+
+  # Keep Git/NPM from reading host config or keys
+  "GIT_CONFIG_GLOBAL=/dev/null",
+  "GIT_CONFIG_SYSTEM=/dev/null",
+  "GIT_SSH=/bin/false",
+  "GIT_SSH_COMMAND=",
+  "SSH_AUTH_SOCK=",
+  "GNUPGHOME=${CODEX_WORKSPACE}/.gnupg",
+
+  # Node toolchains stay in-repo
+  "NPM_CONFIG_USERCONFIG=${CODEX_WORKSPACE}/.npmrc",
+  "NPM_CONFIG_GLOBALCONFIG=${CODEX_WORKSPACE}/.npmrc",
+  "YARN_DISABLE_SELF_UPDATE_CHECK=1",
+  "YARN_CACHE_FOLDER=${CODEX_WORKSPACE}/.yarn-cache",
+  "PNPM_HOME=${CODEX_WORKSPACE}/.pnpm",
+  "PNPM_STORE_DIR=${CODEX_WORKSPACE}/.pnpm-store",
+  "COREPACK_ENABLE_DOWNLOADS=0",
+  "NODE_REPL_HISTORY=",
+
+  # Python isolation
+  "PIP_DISABLE_PIP_VERSION_CHECK=1",
+  "PIP_CONFIG_FILE=${CODEX_WORKSPACE}/pip.conf",
+  "PYTHONNOUSERSITE=1",
+
+  # Tmp stays in workspace (pairs well with your no-`/tmp`)
+  "TMPDIR=${CODEX_WORKSPACE}/.tmp"
+]
 
 # Experimental Features
 include_plan_tool = true

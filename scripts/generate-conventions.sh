@@ -21,11 +21,8 @@ fi
 OUTPUT_FILE="AGENTS.md"
 DEFAULT_CONFIG="conventions/default.json"
 
-# Create initial file with project header and intro
-echo "# Project Conventions" > "$OUTPUT_FILE"
-echo "" >> "$OUTPUT_FILE"
-echo "> These conventions are generated from @conventions." >> "$OUTPUT_FILE"
-echo "" >> "$OUTPUT_FILE"
+# Create temporary file for body content
+TEMP_BODY=$(mktemp)
 
 # Function to check if a module is enabled
 is_module_enabled() {
@@ -48,7 +45,7 @@ is_module_enabled() {
 }
 
 # Collect all core values from specified or enabled modules
-echo -e "## Core Values (Mandatory)\n" >> "$OUTPUT_FILE"
+echo -e "## Core Values (Mandatory)\n" >> "$TEMP_BODY"
 
 # Determine which modules to process
 if [ $# -gt 0 ]; then
@@ -70,16 +67,16 @@ for module_name in "${MODULES_TO_PROCESS[@]}"; do
   module_config="conventions/${module_name}.json"
   if [ -f "$module_config" ]; then
     if jq -e '.conventions.coreValues | length > 0' "$module_config" > /dev/null; then
-      jq -r '.conventions.coreValues[] | "- \(.)"' "$module_config" >> "$OUTPUT_FILE"
+      jq -r '.conventions.coreValues[] | "- \(.)"' "$module_config" >> "$TEMP_BODY"
     fi
   fi
 done
 
-echo "" >> "$OUTPUT_FILE"
+echo "" >> "$TEMP_BODY"
 
 # Combine all dependencies from specified or enabled modules
-echo "## Available Libraries to Use" >> "$OUTPUT_FILE"
-echo "" >> "$OUTPUT_FILE"
+echo "## Available Libraries to Use" >> "$TEMP_BODY"
+echo "" >> "$TEMP_BODY"
 
 # Create temporary files
 TEMP_LIBS=$(mktemp)
@@ -97,8 +94,8 @@ done
 
 # Sort and remove duplicates
 sort "$TEMP_LIBS" | uniq > "$TEMP_UNIQUE"
-cat "$TEMP_UNIQUE" >> "$OUTPUT_FILE"
-echo "" >> "$OUTPUT_FILE"
+cat "$TEMP_UNIQUE" >> "$TEMP_BODY"
+echo "" >> "$TEMP_BODY"
 
 # Clean up temporary files
 rm "$TEMP_LIBS"
@@ -112,18 +109,49 @@ for module_name in "${MODULES_TO_PROCESS[@]}"; do
   if [ -f "$module_config" ]; then
     # Add any additional conventions sections
     if jq -e '.conventions.engineChoiceGuidelines | length > 0' "$module_config" > /dev/null; then
-      echo "## Engine Choice Guidelines" >> "$OUTPUT_FILE"
-      echo "" >> "$OUTPUT_FILE"
-      jq -r '.conventions.engineChoiceGuidelines[]' "$module_config" >> "$OUTPUT_FILE"
-      echo "" >> "$OUTPUT_FILE"
+      echo "## Engine Choice Guidelines" >> "$TEMP_BODY"
+      echo "" >> "$TEMP_BODY"
+      jq -r '.conventions.engineChoiceGuidelines[]' "$module_config" >> "$TEMP_BODY"
+      echo "" >> "$TEMP_BODY"
     fi
   fi
 done
 
+# Update AGENTS.md
+SRC_FILE="src/AGENTS.md"
+TEMP_SRC_BODY=$(mktemp)
+sed 's/src\///g' "$TEMP_BODY" > "$TEMP_SRC_BODY"
+
+# Function to update file with preserved header
+update_file() {
+  local target_file=$1
+  local body_file=$2
+  if [ -f "$target_file" ]; then
+    # Extract header up to and including ---
+    HEADER=$(sed -n '1,/^---$/p' "$target_file")
+    printf '%s\n' "$HEADER" > "$target_file.tmp"
+    echo "" >> "$target_file.tmp"
+    cat "$body_file" >> "$target_file.tmp"
+    mv "$target_file.tmp" "$target_file"
+  else
+    # Standard header
+    cat > "$target_file" << 'EOF'
+# Project Conventions
+
+> These conventions are generated from @conventions.
+
+---
+
+EOF
+    cat "$body_file" >> "$target_file"
+  fi
+}
+
+update_file "$OUTPUT_FILE" "$TEMP_BODY"
+update_file "$SRC_FILE" "$TEMP_SRC_BODY"
+
+# Clean up temporary body files
+rm "$TEMP_BODY" "$TEMP_SRC_BODY"
+
 echo "✅ Combined conventions file generated at $OUTPUT_FILE"
 
-# Copy the generated file to src/ folder
-cp "$OUTPUT_FILE" src/
-
-# Remove all mentions of "src/" from the copied file
-sed -i 's/src\///g' src/AGENTS.md
