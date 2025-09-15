@@ -18,12 +18,12 @@ pnpm exec gitleaks-secret-scanner
 
 # Stage generated files so they are included in the commit
 # Ignore if a file doesn't exist yet
-git add -f -- CONVENTIONS.md src/lib/routes.generated.ts public/robots.txt 2>/dev/null || true
 
 # Prune dependencies and apply changes to package.json
 pnpm prune-deps
-# Stage updated package.json if changed
-git add -f package.json 2>/dev/null || true
+
+# Stage updated files if changed
+git add -f -- CONVENTIONS.md src/lib/routes.generated.ts public/robots.txt package.json 2>/dev/null || true
 
 # Run lint-staged to format/lint staged files
 pnpm exec lint-staged
