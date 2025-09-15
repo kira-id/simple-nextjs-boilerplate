@@ -1,67 +1,113 @@
-model = "gpt-5"
-model_provider = "openai"
-approval_policy = "on-request"
-sandbox_mode = "read-only"
-disable_response_storage = false
-mcp_servers = {}
-project_doc_max_bytes = 32768
-profiles = {}
-file_opener = "vscode"
-tui = {}
-hide_agent_reasoning = false
-show_raw_agent_reasoning = false
-model_reasoning_effort = "medium"
-model_reasoning_summary = "auto"
-model_supports_reasoning_summaries = false
-chatgpt_base_url = "https://chatgpt.com/backend-api/"
-experimental_use_exec_command_tool = false
-use_experimental_reasoning_summary = false
-responses_originator_header_internal_override = "codex_cli_rs"
-projects = {}
-preferred_auth_method = "chatgpt"
-disable_paste_burst = false
+# --- Model selection ---
+model                       = "gpt-5"        # e.g. "gpt-5", "gpt-4o", custom ID
+model_provider              = "openai"       # "openai", "gpt-oss", or any provider key
+model_context_window        = 0              # int tokens; 0 ⇒ provider default
+model_max_output_tokens     = 0              # int tokens; 0 ⇒ provider default
+model_auto_compact_token_limit = 0           # int tokens; 0 ⇒ disabled
 
-[shell_environment_policy]
-inherit = "all"
-ignore_default_excludes = false
-exclude = []
-set = {}
-include_only = []
-experimental_use_profile = false
+# --- Command approval & sandbox ---
+approval_policy             = "on-request"   # "untrusted" | "on-failure" | "on-request" | "never"
+sandbox_mode                = "read-only"    # "read-only" | "workspace-write" | "danger-full-access"
+disable_response_storage    = false          # bool
 
 [sandbox_workspace_write]
-writable_roots = []
-network_access = false
-exclude_tmpdir_env_var = false
-exclude_slash_tmp = false
+writable_roots              = []             # array<path>
+network_access              = false          # bool
+exclude_tmpdir_env_var      = false          # bool
+exclude_slash_tmp           = false          # bool
 
-[model_providers.openai]
-name = "OpenAI"
-wire_api = "responses"
-query_params = {}
-http_headers = { version = "" }
-request_max_retries = 4
-stream_max_retries = 5
-stream_idle_timeout_ms = 300000
-requires_openai_auth = true
+# --- Shell environment filtering ---
+[shell_environment_policy]
+inherit                     = "all"          # "all" | "core" | "none"
+ignore_default_excludes     = false          # bool
+exclude                     = []             # array<glob>
+include_only                = []             # array<glob>
+set                         = {}             # { VAR = "value" }
+experimental_use_profile    = false          # bool
 
-[model_providers.openai.env_http_headers]
-"OpenAI-Organization" = "OPENAI_ORGANIZATION"
-"OpenAI-Project" = "OPENAI_PROJECT"
+# --- Optional runtime helpers ---
+notify                      = []             # array<command>
+instructions                = ""             # string text
+experimental_instructions_file = ""          # string path
+experimental_resume         = ""             # string path
+project_doc_max_bytes       = 32768          # int bytes
+chatgpt_base_url            = "https://chatgpt.com/backend-api/" # string URL
+preferred_auth_method       = "chatgpt"      # "chatgpt" | "apikey"
+disable_paste_burst         = false          # bool
 
-[model_providers."gpt-oss"]
-name = "gpt-oss"
-base_url = "http://localhost:11434/v1"
-wire_api = "chat"
-query_params = {}
-request_max_retries = 4
-stream_max_retries = 5
-stream_idle_timeout_ms = 300000
-requires_openai_auth = false
+# --- Model reasoning knobs ---
+hide_agent_reasoning        = false          # bool
+show_raw_agent_reasoning    = false          # bool
+model_reasoning_effort      = "medium"       # "minimal" | "low" | "medium" | "high"
+model_reasoning_summary     = "auto"         # "auto" | "concise" | "detailed" | "none"
+model_supports_reasoning_summaries = false   # bool
+model_reasoning_summary_format  = "none"     # "none" | "experimental"
+model_verbosity             = "medium"       # "low" | "medium" | "high"
 
-[history]
-persistence = "save-all"
+# --- Tool toggles ---
+include_plan_tool           = false          # bool
+include_apply_patch_tool    = false          # bool
+tools_web_search_request    = false          # bool (legacy)
+experimental_use_exec_command_tool = false   # bool
+use_experimental_streamable_shell_tool = false # bool
+include_view_image_tool     = true           # bool
 
 [tools]
-web_search = false
-view_image = true
+web_search                  = false          # bool
+view_image                  = true           # bool (attach local images)
+
+# --- History persistence ---
+[history]
+persistence                 = "save-all"     # "save-all" | "none"
+max_bytes                   = 0              # int bytes (unused)
+
+# --- MCP server definitions ---
+[mcp_servers]
+# [mcp_servers.example]
+# command            = "/path/to/server"   # string path
+# args               = []                  # array<string>
+# env                = {}                  # { VAR = "value" }
+# startup_timeout_ms = 10000               # int milliseconds
+
+# --- Model provider overrides/additions ---
+[model_providers.openai]
+name                   = "OpenAI"
+base_url               = "https://api.openai.com/v1"
+env_key                = "OPENAI_API_KEY"
+env_key_instructions   = ""
+wire_api               = "responses"        # "responses" | "chat"
+query_params           = {}
+http_headers           = { version = "" }
+env_http_headers       = { "OpenAI-Organization" = "OPENAI_ORGANIZATION",
+                           "OpenAI-Project"      = "OPENAI_PROJECT" }
+request_max_retries    = 4
+stream_max_retries     = 5
+stream_idle_timeout_ms = 300000
+requires_openai_auth   = true
+
+[model_providers."gpt-oss"]
+name                   = "gpt-oss"
+base_url               = "http://localhost:11434/v1"
+wire_api               = "chat"             # "chat" | "responses"
+query_params           = {}
+request_max_retries    = 4
+stream_max_retries     = 5
+stream_idle_timeout_ms = 300000
+requires_openai_auth   = false
+
+# --- File opener for clickable citations ---
+file_opener = "vscode"                      # "vscode" | "vscode-insiders" | "windsurf" | "cursor" | "none"
+
+# --- TUI namespace (reserved) ---
+[tui]
+
+# --- Project trust overrides ---
+[projects]                                  # { "/abs/path" = { trust_level = "trusted" } }
+
+# --- Profiles ---
+profile  = ""                               # active profile name
+[profiles]                                  # e.g. [profiles.dev] model="gpt-4o"
+
+# --- Experimental / internal toggles ---
+responses_originator_header_internal_override = "codex_cli_rs"
+codex_linux_sandbox_exe                       = ""     # string path

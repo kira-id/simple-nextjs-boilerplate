@@ -6,8 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint src --ext .ts,.tsx --cache --cache-location node_modules/.cache/eslint --cache-strategy content",
-    "lint:fix": "eslint src --ext .ts,.tsx --fix --cache --cache-location node_modules/.cache/eslint --cache-strategy content",
+    "lint": "eslint src --ext .ts,.tsx --cache --cache-location .eslintcache --cache-strategy content",
+    "lint:fix": "eslint src --ext .ts,.tsx --fix --cache --cache-location .eslintcache --cache-strategy content",
     "lint:ci": "eslint src --ext .ts,.tsx --max-warnings=0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -71,7 +71,7 @@
       "prettier --write"
     ],
     "src/**/*.{ts,tsx}": [
-      "eslint --fix --cache --cache-location .eslintcache --cache-strategy content"
+      "pnpm lint:fix"
     ],
     "*.{ts,tsx}": [
       "bash -lc 'pnpm typecheck'"

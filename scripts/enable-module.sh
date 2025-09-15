@@ -27,6 +27,9 @@ fi
 
 echo "Enabling module: $MODULE_NAME"
 
+# Ensure logs directory exists for temporary files
+mkdir -p logs
+
 # Read module dependencies and extract just the version numbers
 if jq -e '.dependencies | length > 0' "$MODULE_CONFIG" > /dev/null; then
   # Build an object of desired deps (name -> version) from module config
@@ -37,7 +40,7 @@ if jq -e '.dependencies | length > 0' "$MODULE_CONFIG" > /dev/null; then
     .dependencies = (.dependencies // {})
     | .dependencies as $cur
     | .dependencies += ($deps | with_entries(select(.key as $k | ($cur | has($k)) | not)))
-  ' package.json > package.json.tmp && mv package.json.tmp package.json
+  ' package.json > logs/package.json.tmp && mv logs/package.json.tmp package.json
 fi
 
 # Read module devDependencies and extract just the version numbers
@@ -50,7 +53,7 @@ if jq -e '.devDependencies | length > 0' "$MODULE_CONFIG" > /dev/null; then
     .devDependencies = (.devDependencies // {})
     | .devDependencies as $cur
     | .devDependencies += ($deps | with_entries(select(.key as $k | ($cur | has($k)) | not)))
-  ' package.json > package.json.tmp && mv package.json.tmp package.json
+  ' package.json > logs/package.json.tmp && mv logs/package.json.tmp package.json
 fi
 
 # Generate combined conventions file
