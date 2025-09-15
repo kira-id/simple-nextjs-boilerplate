@@ -1,6 +1,66 @@
-model = "gpt-5-nano"
-model_provider = "openai"
+# Codex Configuration File
+# Organized for better readability and maintainability
 
+# Core Model Configuration
+model = "openrouter/sonoma-sky-alpha"
+# model = "x-ai/grok-code-fast-1"
+# review_model = "x-ai/grok-code-fast-1"
+model_provider = "openrouter"
+preferred_auth_method = "apikey"
+
+# Performance and Token Usage Optimization
+disable_response_storage = true
+model_reasoning_summary = "none"
+model_reasoning_effort = "minimal"
+hide_agent_reasoning = false
+model_verbosity = "low"
+project_doc_max_bytes = 0
+
+# Security and Sandbox Settings
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+writable_roots = ["${CODEX_WORKSPACE}"]
+network_access = false
+exclude_tmpdir_env_var = true
+exclude_slash_tmp = true
+
+[shell_environment_policy]
+inherit = "none"
+include_only = []
+
+# Instructions and Policies
+instructions = """
+Never execute shell commands. Do not read or write files outside the workspace directory (".").
+Reject any path that is absolute or contains "..". Do not retry after 'Permission denied' - politely refuse the request.
+"""
+
+# Experimental Features
+include_plan_tool = true
+include_apply_patch_tool = true
+experimental_use_exec_command_tool = false
+use_experimental_streamable_shell_tool = false
+use_experimental_unified_exec_tool = false
+approval_policy = "on-request"  # optional: ask before executing risky ops
+
+experimental_instructions_file = "CONVENTIONS.md"
+
+# Model Provider Configurations
+[model_providers.openrouter]
+name = "OpenRouter"
+base_url = "https://openrouter.ai/api/v1"
+env_key = "OPENROUTER_API_KEY"
+wire_api = "chat"
+requires_openai_auth = false
+query_params = { stream = "true" }  # enable SSE by default (if supported)
+stream_max_retries = 5
+stream_idle_timeout_ms = 300000
+
+# History Settings
+[history]
+persistence = "none"
+
+# Tool Configurations
 [tools]
-web_search = true
+web_search = false
 view_image = false

@@ -122,3 +122,9 @@ for module_name in "${MODULES_TO_PROCESS[@]}"; do
 done
 
 echo "✅ Combined conventions file generated at $OUTPUT_FILE"
+
+# Copy the generated file to src/ folder
+cp "$OUTPUT_FILE" src/
+
+# Remove all mentions of "src/" from the copied file
+sed -i 's/src\///g' src/CONVENTIONS.md
