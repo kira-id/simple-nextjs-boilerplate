@@ -3,6 +3,9 @@
 # Exit on error and print commands as they run
 set -x
 
+# Remove .git in src if it exists to avoid nested git repos
+rm -rf src/.git
+
 # Generate sitemap before commit
 pnpm sitemap
 

@@ -18,6 +18,7 @@ project_doc_max_bytes = 0
 
 # Security and Sandbox Settings
 sandbox_mode = "workspace-write"
+approval_policy = "on-request"  # optional: ask before executing risky ops
 
 [sandbox_workspace_write]
 writable_roots = ["${CODEX_WORKSPACE}"]
@@ -41,7 +42,6 @@ include_apply_patch_tool = true
 experimental_use_exec_command_tool = false
 use_experimental_streamable_shell_tool = false
 use_experimental_unified_exec_tool = false
-approval_policy = "on-request"  # optional: ask before executing risky ops
 
 experimental_instructions_file = "CONVENTIONS.md"
 
