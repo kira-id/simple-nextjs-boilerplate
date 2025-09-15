@@ -4,6 +4,7 @@
 
 ## Core Values (Mandatory)
 
+- Write codes at page.tsx by default, only create components if necessary.
 - Implement a responsive, mobile-friendly design for the web app. It should be for all screen sizes.
 - Use <Link> from 'next/link' or useRouter from 'next/router' for navigation instead of <a> tags for internal links.
 - Use App Router (app directory) instead of Pages Router (pages directory)
