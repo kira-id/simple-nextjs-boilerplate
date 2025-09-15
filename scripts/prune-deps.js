@@ -189,6 +189,15 @@ function main() {
     }
   }
 
+  // Add logging for debugging
+  console.log("Before pruning: deps =", depNames.length);
+  console.log("After pruning: deps =", Object.keys(prunedDeps).length);
+  if (removed.length > 0) {
+    console.log("Removed deps:", removed.join(", "));
+  } else {
+    console.log("No deps removed - all used or essential.");
+  }
+
   const prunedPackage = { ...pkg, dependencies: prunedDeps };
 
   // Always preserve devDependencies exactly as-is (not handled here)

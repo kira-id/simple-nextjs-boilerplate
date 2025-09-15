@@ -22,8 +22,11 @@ pnpm exec gitleaks-secret-scanner
 # Prune dependencies and apply changes to package.json
 pnpm prune-deps
 
+# Install dependencies to update lock file
+pnpm install
+
 # Stage updated files if changed
-git add -f -- CONVENTIONS.md src/lib/routes.generated.ts public/robots.txt package.json 2>/dev/null || true
+git add -f -- CONVENTIONS.md src/lib/routes.generated.ts public/robots.txt package.json pnpm-lock.yaml 2>/dev/null || true
 
 # Run lint-staged to format/lint staged files
 pnpm exec lint-staged
