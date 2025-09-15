@@ -13,7 +13,7 @@
     "format:check": "prettier --check .",
     "stylelint": "stylelint \"**/*.css\"",
     "stylelint:fix": "stylelint \"**/*.css\" --fix",
-    "typecheck": "NODE_OPTIONS=\"--max-old-space-size=4096\" sh -c 'if [ $# -gt 0 ]; then tsc --noEmit --jsx preserve \"$@\"; else tsc --noEmit -p tsconfig.json; fi' --",
+    "typecheck": "NODE_OPTIONS=\"--max-old-space-size=4096\" sh -c 'if [ $# -gt 0 ]; then tsc --noEmit --jsx preserve --skipLibCheck \"$@\"; else tsc --noEmit -p tsconfig.json; fi' --",
     "enable-module": "bash scripts/enable-module.sh",
     "disable-module": "bash scripts/disable-module.sh",
     "enable-gamedev": "bash scripts/enable-module.sh gamedev",

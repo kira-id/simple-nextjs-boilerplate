@@ -14,7 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     seen.add(url);
     out.push({
       url,
-      lastModified: r.lastModified,
       changeFrequency: r.changeFrequency,
       priority: r.priority,
     });

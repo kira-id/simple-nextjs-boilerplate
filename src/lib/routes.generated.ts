@@ -7,7 +7,6 @@ export type RouteEntry = {
   url: string;
   label: string;
   section: string;
-  lastModified?: string;
   changeFrequency?: ChangeFreq;
   priority?: number;
   footer?: boolean;
@@ -22,7 +21,6 @@ export const routes: RouteEntry[] = [
   path: "/",
   label: "Home",
   section: "Home",
-  lastModified: "2025-09-15T09:41:48.148Z",
   changeFrequency: "weekly",
   priority: 1,
   footer: true,
