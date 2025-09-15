@@ -14,7 +14,6 @@
     "stylelint": "stylelint \"**/*.css\"",
     "stylelint:fix": "stylelint \"**/*.css\" --fix",
     "typecheck": "tsc --noEmit --incremental -p tsconfig.json",
-    "typecheck:root": "tsc --noEmit --incremental -p tsconfig.json",
     "enable-module": "bash scripts/enable-module.sh",
     "disable-module": "bash scripts/disable-module.sh",
     "enable-gamedev": "bash scripts/enable-module.sh gamedev",
@@ -64,7 +63,7 @@
     "tsx": "^4.19.2"
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx,md,json,yml,yaml}": [
+    "*.{js,jsx,ts,tsx}": [
       "prettier --write"
     ],
     "**/*.css": [

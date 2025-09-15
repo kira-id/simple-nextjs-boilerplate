@@ -49,7 +49,7 @@ is_module_enabled() {
 }
 
 # Collect all core values from specified or enabled modules
-echo "## Core Values (Mandatory)" >> "$OUTPUT_FILE"
+echo -e "## Core Values (Mandatory)\n" >> "$OUTPUT_FILE"
 
 # Determine which modules to process
 if [ $# -gt 0 ]; then

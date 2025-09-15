@@ -15,12 +15,12 @@
 - **Maximize the use of libraries**: Use as many libraries as possible to make the code more efficient and effective.
 - Always put sql files in the @sql folder.
 - Organize feature code under src/features/<feature> with ui/, server/, and lib/ subfolders.
-- Global UI primitives live in @ui/\* (src/components). Keep them presentational and reusable.
-- Server-only code lives in @server/\* (src/server/\*\*). Place `import 'server-only'` at the top of those files.
-- Client components must NOT import @server/\* (ESLint enforces this in UI folders).
+- Global UI primitives live in @ui/* (src/components). Keep them presentational and reusable.
+- Server-only code lives in @server/* (src/server/**). Place `import 'server-only'` at the top of those files.
+- Client components must NOT import @server/* (ESLint enforces this in UI folders).
 - Prefer Server Components; add 'use client' only when interactivity/state is required.
 - Keep App Router pages (src/app) lean; route shells only. Feature UI lives under src/features.
-- Use path aliases: @features/_, @server/_, @ui/_, @lib/_, @sql/\* for clear boundaries.
+- Use path aliases: @features/*, @server/*, @ui/*, @lib/*, @sql/* for clear boundaries.
 - Theming: edit HSL tokens in src/app/globals.css (:root for light, .dark for dark).
 - Tailwind maps tokens in src/tailwind.config.mjs; add a new color mapping only when introducing a new CSS variable.
 - Switch theme by toggling <html class=\"dark\">; components should use token-based colors (hsl(var(--...))).
@@ -68,3 +68,4 @@
 - **[use-sound](https://www.npmjs.com/package/use-sound)**: ^5.0.0
 - **[yuka](https://www.npmjs.com/package/yuka)**: ^0.7.8
 - **[zustand](https://www.npmjs.com/package/zustand)**: ^5.0.8
+

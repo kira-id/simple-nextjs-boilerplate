@@ -19,23 +19,23 @@ export const BASE_URL = "http://localhost:3000" as const;
 
 export const routes: RouteEntry[] = [
   {
-    path: "/",
-    label: "Home",
-    section: "Home",
-    lastModified: "2025-09-14T07:43:08.317Z",
-    changeFrequency: "weekly",
-    priority: 1,
-    footer: true,
-    url: "http://localhost:3000",
-  },
+  path: "/",
+  label: "Home",
+  section: "Home",
+  lastModified: "2025-09-14T07:43:08.317Z",
+  changeFrequency: "weekly",
+  priority: 1,
+  footer: true,
+  url: "http://localhost:3000"
+},
   {
-    path: "/site-map",
-    label: "Sitemap",
-    section: "About",
-    priority: 0.4,
-    changeFrequency: "monthly",
-    footer: true,
-    url: "http://localhost:3000/site-map",
-  },
+  path: "/site-map",
+  label: "Sitemap",
+  section: "About",
+  priority: 0.4,
+  changeFrequency: "monthly",
+  footer: true,
+  url: "http://localhost:3000/site-map"
+}
 ];
 export const footerLinks: RouteEntry[] = routes.filter((r) => r.footer);
