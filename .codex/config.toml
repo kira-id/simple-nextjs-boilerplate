@@ -30,20 +30,12 @@ exclude_slash_tmp = true
 inherit = "none"
 include_only = []
 
-# Instructions and Policies
-instructions = """
-Never execute shell commands. Do not read or write files outside the workspace directory (".").
-Reject any path that is absolute or contains "..". Do not retry after 'Permission denied' - politely refuse the request.
-"""
-
 # Experimental Features
 include_plan_tool = true
 include_apply_patch_tool = true
 experimental_use_exec_command_tool = false
 use_experimental_streamable_shell_tool = false
 use_experimental_unified_exec_tool = false
-
-experimental_instructions_file = "CONVENTIONS.md"
 
 # Model Provider Configurations
 [model_providers.openrouter]

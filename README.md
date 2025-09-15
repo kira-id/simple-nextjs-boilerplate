@@ -5,7 +5,7 @@ This repository is a scaffold/boilerplate for building web apps with Next.js. It
 Key goals:
 
 - Fast start with the App Router, TypeScript, and Tailwind CSS v4.
-- Clear conventions in one place (CONVENTIONS.md) generated from module configs.
+- Clear conventions in one place (AGENTS.md) generated from module configs.
 - Optional feature packs (e.g., gamedev) that can be toggled via scripts.
 - A route manifest generator used by the XML sitemap.
 
@@ -20,7 +20,7 @@ Key goals:
 - `@supabase/supabase-js` client helper (SSR‑safe anon key)
 - `lucide-react` icons
 
-Note: Additional libraries appear in CONVENTIONS.md because they are part of the default guidance. They are only added to `package.json` when you enable the corresponding module(s).
+Note: Additional libraries appear in AGENTS.md because they are part of the default guidance. They are only added to `package.json` when you enable the corresponding module(s).
 
 ## Getting Started
 
@@ -59,7 +59,7 @@ Project entry points
 - `pnpm lint` — ESLint (flat config) over TS/TSX
 - `pnpm typecheck` — TypeScript type check
 - `pnpm test` / `pnpm test:run` / `pnpm test:ui` / `pnpm test:coverage` — Vitest
-- `pnpm generate-conventions` — Rebuild CONVENTIONS.md from enabled modules
+- `pnpm generate-conventions` — Rebuild AGENTS.md from enabled modules
 - `pnpm enable-module <name>` / `pnpm disable-module <name>` — Toggle module dependencies
 - `pnpm enable-gamedev` / `pnpm disable-gamedev` — Convenience wrappers for the `gamedev` module
 
@@ -92,7 +92,7 @@ Security note
 ## Modules & Conventions
 
 - Module configs live in `conventions/*.json`.
-- Enabling a module appends its dependencies to `package.json` and regenerates `CONVENTIONS.md`.
+- Enabling a module appends its dependencies to `package.json` and regenerates `AGENTS.md`.
 - The `default` module is always included for baseline guidance.
 
 Examples

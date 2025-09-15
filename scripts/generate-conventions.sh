@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Generic script to generate combined conventions.md file
+# Generic script to generate combined AGENTS.md file
 # Usage: ./scripts/generate-conventions.sh [module1] [module2] ...
 # If no modules specified, uses all enabled modules
 
@@ -18,7 +18,7 @@ if ! command -v jq &> /dev/null; then
 fi
 
 # Start with default conventions
-OUTPUT_FILE="CONVENTIONS.md"
+OUTPUT_FILE="AGENTS.md"
 DEFAULT_CONFIG="conventions/default.json"
 
 # Create initial file with project header and intro
@@ -126,4 +126,4 @@ echo "✅ Combined conventions file generated at $OUTPUT_FILE"
 cp "$OUTPUT_FILE" src/
 
 # Remove all mentions of "src/" from the copied file
-sed -i 's/src\///g' src/CONVENTIONS.md
+sed -i 's/src\///g' src/AGENTS.md
