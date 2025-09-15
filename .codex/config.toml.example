@@ -1,5 +1,6 @@
 # --- Model selection ---
 model                       = "gpt-5"        # e.g. "gpt-5", "gpt-4o", custom ID
+review_model                = "gpt-5"        # e.g. "gpt-5", "gpt-4o", custom ID
 model_provider              = "openai"       # "openai", "gpt-oss", or any provider key
 model_context_window        = 0              # int tokens; 0 ⇒ provider default
 model_max_output_tokens     = 0              # int tokens; 0 ⇒ provider default
@@ -50,6 +51,7 @@ include_apply_patch_tool    = false          # bool
 tools_web_search_request    = false          # bool (legacy)
 experimental_use_exec_command_tool = false   # bool
 use_experimental_streamable_shell_tool = false # bool
+use_experimental_unified_exec_tool = false   # boold
 include_view_image_tool     = true           # bool
 
 [tools]
