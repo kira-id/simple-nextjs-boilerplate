@@ -12,6 +12,10 @@ bash scripts/enable-from-list.sh
 # Keep conventions sitemap up to date on commit
 pnpm generate-conventions
 
+# Scan for secrets in staged changes (gitleaks-secret-scanner)
+# Default mode is diff-mode=staged; no args needed
+pnpm exec gitleaks-secret-scanner
+
 # Stage generated files so they are included in the commit
 # Ignore if a file doesn't exist yet
 git add -f -- CONVENTIONS.md src/lib/routes.generated.ts public/robots.txt 2>/dev/null || true

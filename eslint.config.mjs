@@ -49,6 +49,8 @@ const eslintConfig = [
       "coverage/**",
       "next-env.d.ts",
       "**/*.d.ts",
+      // Generated at build time; do not lint
+      "src/lib/*.ts",
     ],
   },
   // TypeScript and JavaScript linting

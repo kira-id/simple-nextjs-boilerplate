@@ -54,3 +54,4 @@ next-env.d.ts
 
 # husky (ignore generated internals, keep hooks)
 .husky/_
+/.eslintcache

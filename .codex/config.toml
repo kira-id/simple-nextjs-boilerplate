@@ -1,0 +1,6 @@
+model = "gpt-5-nano"
+model_provider = "openai"
+
+[tools]
+web_search = true
+view_image = false

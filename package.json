@@ -9,12 +9,12 @@
     "lint": "eslint src --ext .ts,.tsx --cache --cache-location node_modules/.cache/eslint --cache-strategy content",
     "lint:fix": "eslint src --ext .ts,.tsx --fix --cache --cache-location node_modules/.cache/eslint --cache-strategy content",
     "lint:ci": "eslint src --ext .ts,.tsx --max-warnings=0",
-    "lint:changed": "bash -lc 'BASE=\"$(git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null || echo HEAD~1)\"; FILES=\"$(git diff --name-only --diff-filter=ACMRTUXB \"$BASE\" -- | rg ^src/ | rg '\\.(ts|tsx)$' || true)\"; if [ -n \"$FILES\" ]; then echo \"Linting changed files since $BASE:\n$FILES\"; eslint --cache --cache-location node_modules/.cache/eslint --cache-strategy content $FILES; else echo \"No changed TS files in src\"; fi'",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "stylelint": "stylelint \"**/*.css\"",
     "stylelint:fix": "stylelint \"**/*.css\" --fix",
     "typecheck": "tsc --noEmit --incremental -p tsconfig.json",
+    "typecheck:root": "tsc --noEmit --incremental -p tsconfig.json",
     "enable-module": "bash scripts/enable-module.sh",
     "disable-module": "bash scripts/disable-module.sh",
     "enable-gamedev": "bash scripts/enable-module.sh gamedev",
@@ -25,7 +25,10 @@
     "prebuild": "node scripts/generate-routes.mjs",
     "vercel:pull": "bash scripts/vercel-pull.sh",
     "deploy:vercel": "bash scripts/vercel-deploy.sh",
-    "prepare": "husky"
+    "prepare": "husky",
+    "scan:staged": "gitleaks-secret-scanner",
+    "scan:all": "gitleaks-secret-scanner --all",
+    "scan:history": "gitleaks-secret-scanner --history"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.57.4",
@@ -51,6 +54,7 @@
     "tailwindcss-animate": "^1.0.7",
     "typescript": "^5",
     "husky": "^9.1.7",
+    "gitleaks-secret-scanner": "^1.2.2",
     "lint-staged": "^16.1.6",
     "prettier": "^3.6.2",
     "stylelint": "^16.24.0",
@@ -68,7 +72,7 @@
       "prettier --write"
     ],
     "src/**/*.{ts,tsx}": [
-      "eslint --fix --cache --cache-location node_modules/.cache/eslint --cache-strategy content"
+      "eslint --fix --cache --cache-location .eslintcache --cache-strategy content"
     ],
     "*.{ts,tsx}": [
       "bash -lc 'pnpm typecheck'"
