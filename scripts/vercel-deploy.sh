@@ -131,10 +131,30 @@ else
 fi
 
 echo "Building with Vercel (local prebuild)..."
-run_vercel build --token "$VERCEL_TOKEN" $SCOPE_FLAG
+BUILD_FLAGS="--token $VERCEL_TOKEN $SCOPE_FLAG"
+if [ "$ENVIRONMENT" = "production" ]; then
+  BUILD_FLAGS="$BUILD_FLAGS --prod"
+fi
+echo "Running: vercel build $BUILD_FLAGS"
+BUILD_OUTPUT=$(run_vercel build $BUILD_FLAGS 2>&1)
+BUILD_EXIT_CODE=$?
+echo "Build output:"
+echo "$BUILD_OUTPUT"
+if [ $BUILD_EXIT_CODE -ne 0 ]; then
+  echo "Build failed with exit code $BUILD_EXIT_CODE" >&2
+  exit $BUILD_EXIT_CODE
+fi
 
 echo "Deploying prebuilt output to Vercel ($ENVIRONMENT)..."
-run_vercel deploy --prebuilt ${DEPLOY_FLAG} ${YES_FLAG} --token "$VERCEL_TOKEN" $SCOPE_FLAG
+echo "Running: vercel deploy --prebuilt ${DEPLOY_FLAG} ${YES_FLAG} --token *** $SCOPE_FLAG"
+DEPLOY_OUTPUT=$(run_vercel deploy --prebuilt ${DEPLOY_FLAG} ${YES_FLAG} --token "$VERCEL_TOKEN" $SCOPE_FLAG 2>&1)
+DEPLOY_EXIT_CODE=$?
+echo "Deploy output:"
+echo "$DEPLOY_OUTPUT"
+if [ $DEPLOY_EXIT_CODE -ne 0 ]; then
+  echo "Deploy failed with exit code $DEPLOY_EXIT_CODE" >&2
+  exit $DEPLOY_EXIT_CODE
+fi
 
 # Get the production URL after deploy
 if [ "$ENVIRONMENT" = "production" ]; then
