@@ -19,8 +19,36 @@ set -euo pipefail
 #   VERCEL_TOKEN=... ./scripts/vercel-deploy.sh           # prod
 #   VERCEL_TOKEN=... ./scripts/vercel-deploy.sh --preview  # preview
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "$ROOT_DIR"
+CWD="."
+SCOPE_FLAG=""
+PROD_DOMAIN=""
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --cwd)
+      CWD="$2"
+      shift 2
+      ;;
+    --scope)
+      SCOPE_FLAG="--scope $2"
+      shift 2
+      ;;
+    --prod-domain)
+      PROD_DOMAIN="$2"
+      shift 2
+      ;;
+    --preview|--no-yes)
+      # Keep existing args
+      break
+      ;;
+    *)
+      echo "Unknown option: $1" >&2
+      exit 1
+      ;;
+  esac
+done
+
+cd "$CWD"
 
 if [ "${CI:-}" = "true" ]; then
   set -x
@@ -77,7 +105,7 @@ if [ ! -f .vercel/project.json ]; then
   echo "Linking project with 'vercel pull' for $ENVIRONMENT..."
   VERCEL_ORG_ID="${VERCEL_ORG_ID}" \
   VERCEL_PROJECT_ID="${VERCEL_PROJECT_ID}" \
-  run_vercel pull ${YES_FLAG} --environment="$ENVIRONMENT" --token "$VERCEL_TOKEN"
+  run_vercel pull ${YES_FLAG} --environment="$ENVIRONMENT" --token "$VERCEL_TOKEN" $SCOPE_FLAG
 fi
 
 # Optional: install deps for local build (vercel build runs your framework build)
@@ -103,10 +131,29 @@ else
 fi
 
 echo "Building with Vercel (local prebuild)..."
-run_vercel build --token "$VERCEL_TOKEN"
+run_vercel build --token "$VERCEL_TOKEN" $SCOPE_FLAG
 
 echo "Deploying prebuilt output to Vercel ($ENVIRONMENT)..."
-run_vercel deploy --prebuilt ${DEPLOY_FLAG} ${YES_FLAG} --token "$VERCEL_TOKEN"
+run_vercel deploy --prebuilt ${DEPLOY_FLAG} ${YES_FLAG} --token "$VERCEL_TOKEN" $SCOPE_FLAG
+
+# Get the production URL after deploy
+if [ "$ENVIRONMENT" = "production" ]; then
+  DEPLOY_URL=$(run_vercel ls --token "$VERCEL_TOKEN" $SCOPE_FLAG 2>/dev/null | awk '/Yes/ {print $NF; exit}')
+  if [ -n "$DEPLOY_URL" ]; then
+    DEPLOY_HOST="${DEPLOY_URL#https://}"
+    echo "✓ Production deployment ready: https://${DEPLOY_HOST}"
+    if [ -n "$PROD_DOMAIN" ]; then
+      echo "Aliasing to ${PROD_DOMAIN} …"
+      if run_vercel alias set --token "$VERCEL_TOKEN" $SCOPE_FLAG "${DEPLOY_HOST}" "${PROD_DOMAIN}" >/dev/null 2>&1; then
+        echo "✓ Aliased: https://${PROD_DOMAIN}"
+      else
+        echo "⚠️  Alias failed. Ensure the domain is added to the Vercel project and DNS is configured."
+      fi
+    fi
+  else
+    echo "WARNING: Could not parse deployment URL after deploy." >&2
+  fi
+fi
 
 echo "Done."
 

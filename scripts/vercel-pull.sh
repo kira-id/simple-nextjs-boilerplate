@@ -11,8 +11,28 @@ set -euo pipefail
 #   - VERCEL_PROJECT_ID
 # Optional:
 #   - ENVIRONMENT (production|preview|development) default: production
+#   - VERCEL_SCOPE (team slug or username)
 
 ENVIRONMENT="${ENVIRONMENT:-production}"
+CWD="."
+SCOPE_FLAG=""
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --cwd)
+      CWD="$2"
+      shift 2
+      ;;
+    --scope)
+      SCOPE_FLAG="--scope $2"
+      shift 2
+      ;;
+    *)
+      echo "Unknown option: $1" >&2
+      exit 1
+      ;;
+  esac
+done
 
 if [ -z "${VERCEL_TOKEN:-}" ] || [ -z "${VERCEL_ORG_ID:-}" ] || [ -z "${VERCEL_PROJECT_ID:-}" ]; then
   echo "Error: VERCEL_TOKEN, VERCEL_ORG_ID and VERCEL_PROJECT_ID must be set." >&2
@@ -30,9 +50,11 @@ run_vercel() {
   fi
 }
 
+cd "$CWD"
+
 VERCEL_ORG_ID="$VERCEL_ORG_ID" \
 VERCEL_PROJECT_ID="$VERCEL_PROJECT_ID" \
-run_vercel pull --yes --environment="$ENVIRONMENT" --token "$VERCEL_TOKEN"
+run_vercel pull --yes --environment="$ENVIRONMENT" --token "$VERCEL_TOKEN" $SCOPE_FLAG
 
 echo "Linked and pulled env for $ENVIRONMENT."
 
