@@ -23,8 +23,6 @@
     "generate-conventions": "bash scripts/generate-conventions.sh",
     "sitemap": "node scripts/generate-routes.mjs",
     "prebuild": "node scripts/generate-routes.mjs",
-    "vercel:pull": "bash scripts/vercel-pull.sh",
-    "deploy:vercel": "bash scripts/vercel-deploy.sh",
     "prepare": "husky",
     "scan:staged": "gitleaks-secret-scanner",
     "scan:all": "gitleaks-secret-scanner --all",
