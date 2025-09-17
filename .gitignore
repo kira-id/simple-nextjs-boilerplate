@@ -2,13 +2,7 @@
 
 .mcp-kira.lock
 
-**/.codex/*
-!**/.codex/config.toml.raw
-!**/.codex/config.toml.example
-!**/.codex/mcp_server.ts
-
 logs
-.aider*
 **/.tmp
 
 # dependencies
