@@ -25,7 +25,8 @@ while IFS= read -r line || [ -n "$line" ]; do
 done < "$LIST_FILE"
 
 if [ "$enabled" -eq 0 ]; then
-  echo "No modules listed in $LIST_FILE."
+  echo "No modules listed in $LIST_FILE. Enabling default module."
+  bash scripts/enable-module.sh "default"
 fi
 
 exit 0

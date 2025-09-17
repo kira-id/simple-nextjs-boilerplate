@@ -3,7 +3,7 @@
 # Generic module enable script
 # Usage: ./scripts/enable-module.sh <module-name>
 
-MODULE_NAME=${1:-gamedev}
+MODULE_NAME=${1:-default}
 
 # Source jq utilities
 source ./scripts/jq-utils.sh
