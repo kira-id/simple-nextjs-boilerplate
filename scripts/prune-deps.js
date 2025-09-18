@@ -13,6 +13,21 @@ const { builtinModules } = require("module");
 
 const CWD = process.cwd();
 
+function loadNoPruned(filePath) {
+  if (!exists(filePath)) return new Set();
+  const content = fs.readFileSync(filePath, 'utf8');
+  const lines = content.split('\n');
+  const deps = new Set();
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (trimmed.startsWith('-')) {
+      const dep = trimmed.slice(1).trim().split(' ')[0];
+      deps.add(dep);
+    }
+  }
+  return deps;
+}
+
 function exists(p) {
   try {
     fs.accessSync(p, fs.constants.F_OK);
@@ -179,8 +194,8 @@ function main() {
   // Keep only dependencies that appear in used set.
   const prunedDeps = {};
   const removed = [];
-  // Minimal safety: always keep core Next/React deps if present
-  const ALWAYS_KEEP = new Set(["next", "react", "react-dom"]);
+  // Always keep packages listed in data/no-pruned.yaml
+  const ALWAYS_KEEP = loadNoPruned(path.join(CWD, 'data/no-pruned.yaml'));
   for (const name of depNames) {
     if (used.has(name) || ALWAYS_KEEP.has(name)) {
       prunedDeps[name] = pkg.dependencies[name]; // keep version from package.json
