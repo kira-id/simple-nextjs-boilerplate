@@ -28,6 +28,7 @@
 
 ## Available Libraries to Use
 
+- **@react-three/fiber**: ^9.3.0 - Building 3D scenes with React components using Three.js
 - **@supabase/ssr**: ^0.7.0 - Handling server-side rendering with Supabase authentication
 - **@supabase/supabase-js**: ^2.57.4 - Handling backend services including database, authentication, and storage
 - **@tanstack/react-query**: ^5.87.1 - Managing server state and data fetching with caching
@@ -39,7 +40,9 @@
 - **next**: 15.5.2 - Building the main web application with server-side rendering and API routes
 - **react**: 19.1.0 - Creating interactive UI components for the web application
 - **react-dom**: 19.1.0 - Rendering React components in the browser DOM
+- **recharts**: ^3.2.1 - Composable charting library built on React components
 - **tailwind-merge**: ^2.6.0 - Resolving conflicts in Tailwind CSS class names
+- **three**: ^0.180.0 - Building 3D experiences and visualizations in the browser
 - **zod**: ^4.1.8 - TypeScript-first schema validation with static type inference
 - **zustand**: ^5.0.8 - Managing global application state
 

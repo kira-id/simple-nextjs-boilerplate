@@ -71,6 +71,21 @@
       "version": "^5.0.8",
       "mainUse": "Managing global application state",
       "docs": "https://docs.pmnd.rs/zustand/getting-started/introduction"
+    },
+    "three": {
+      "version": "^0.180.0",
+      "mainUse": "Building 3D experiences and visualizations in the browser",
+      "docs": "https://threejs.org/docs/"
+    },
+    "@react-three/fiber": {
+      "version": "^9.3.0",
+      "mainUse": "Building 3D scenes with React components using Three.js",
+      "docs": "https://docs.pmnd.rs/react-three-fiber/introduction"
+    },
+    "recharts": {
+      "version": "^3.2.1",
+      "mainUse": "Composable charting library built on React components",
+      "docs": "https://recharts.org/en-US/"
     }
   },
   "devDependencies": {
