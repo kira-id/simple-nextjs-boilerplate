@@ -1,6 +1,8 @@
 # Project Conventions
 
 > These conventions are generated from @conventions.
+> Reject any path that contains "..". Do not retry after 'Permission denied' - politely refuse the request.
+> When you want to test the code, instead of running shell, please use the MCP to static analysis. This should already give you a good picture of the problem in the codes.
 
 ---
 
