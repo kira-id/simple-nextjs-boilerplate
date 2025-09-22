@@ -26,6 +26,9 @@ const nextConfig: NextConfig = {
     ],
   },
   allowedDevOrigins: ["*"], // TODO: tighten if you add middleware/CORS
+  turbopack: {
+    root: __dirname,
+  },
 };
 
 export default nextConfig;
