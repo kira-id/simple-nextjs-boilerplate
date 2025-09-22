@@ -1,12 +1,11 @@
 ## Kira4i Next.js Scaffold
 
-This repository is a scaffold/boilerplate for building web apps with Next.js. It gives you a clean starting point with sensible defaults, a small set of utilities, and optional modules you can enable as your needs grow.
+This repository is a scaffold/boilerplate for building web apps with Next.js. It gives you a clean starting point with sensible defaults and a small set of utilities you can opt into as your needs grow.
 
 Key goals:
 
 - Fast start with the App Router, TypeScript, and Tailwind CSS v4.
 - Clear conventions in one place (AGENTS.md) generated from module configs.
-- Optional feature packs (e.g., gamedev) that can be toggled via scripts.
 - A route manifest generator used by the XML sitemap.
 
 ## Tech Stack
@@ -54,18 +53,15 @@ Project entry points
 ## Scripts
 
 - `pnpm dev` — Run Next.js dev server (Turbopack)
-- `pnpm build` — Production build
-- `pnpm start` — Start production server
-- `pnpm lint` — ESLint (flat config) over TS/TSX
-- `pnpm typecheck` — TypeScript type check
-- `pnpm test` / `pnpm test:run` / `pnpm test:ui` / `pnpm test:coverage` — Vitest
-- `pnpm generate-conventions` — Rebuild AGENTS.md from enabled modules
-- `pnpm enable-module <name>` / `pnpm disable-module <name>` — Toggle module dependencies
-- `pnpm enable-gamedev` / `pnpm disable-gamedev` — Convenience wrappers for the `gamedev` module
-
-Utility (manual):
-
-- `node scripts/generate-routes.mjs` — Generate `src/lib/routes.generated.ts` and update `public/robots.txt`
+- `pnpm build` / `pnpm start` — Build and serve the production bundle
+- `pnpm lint` / `pnpm lint:ci` / `pnpm lint:fix` — ESLint workflows
+- `pnpm lint-changed` — Lint only files changed since the last Git commit baseline
+- `pnpm format` / `pnpm format:check` — Prettier formatting
+- `pnpm stylelint` / `pnpm stylelint:fix` — CSS linting
+- `pnpm typecheck` — TypeScript project check
+- `pnpm generate-routes` — Generate `src/lib/routes.generated.ts` and update `public/robots.txt`
+- `pnpm prune-deps` — Prune unused dependencies (writes changes with `--apply`)
+- `pnpm scan:staged` / `pnpm scan:all` / `pnpm scan:history` — Secret scanning (gitleaks)
 
 ## Environment
 
@@ -92,14 +88,7 @@ Security note
 ## Modules & Conventions
 
 - Module configs live in `conventions/*.json`.
-- Enabling a module appends its dependencies to `package.json` and regenerates `AGENTS.md`.
 - The `default` module is always included for baseline guidance.
-
-Examples
-
-- Enable gamedev pack: `pnpm enable-gamedev`
-- Disable gamedev pack: `pnpm disable-gamedev`
-- Regenerate conventions manually: `pnpm generate-conventions`
 
 ## Project Notes
 
@@ -121,7 +110,7 @@ Examples
 - `src/lib` — Environment-agnostic helpers (e.g., generated `routes.generated.ts`)
 - `src/sql` — Raw SQL files (aliased as `@sql/*`)
 - `conventions` — Module definitions (`default.json`, `gamedev.json`)
-- `scripts` — Utilities (`generate-routes.mjs`, `enable/disable-module.sh`, `generate-conventions.sh`, `prune-deps.js`)
+- `scripts` — Utilities (`generate-routes.mjs`, `lint-changed.js`, `prune-deps.js`)
 - `public` — Static assets and `robots.txt`
 
 Path aliases (tsconfig `paths`): `@features/*`, `@server/*`, `@ui/*`, `@lib/*`, `@sql/*`.

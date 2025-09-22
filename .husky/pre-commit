@@ -6,14 +6,8 @@ set -x
 # Remove .git in src if it exists to avoid nested git repos
 rm -rf src/.git
 
-# Generate sitemap before commit
-pnpm sitemap
-
-# Ensure modules from .enabled-modules are applied before commit
-bash scripts/enable-from-list.sh
-
-# Keep conventions sitemap up to date on commit
-pnpm generate-conventions
+# Generate route manifest before commit
+pnpm generate-routes
 
 # Scan for secrets in staged changes (gitleaks-secret-scanner)
 # Default mode is diff-mode=staged; no args needed
