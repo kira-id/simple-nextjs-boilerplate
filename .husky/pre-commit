@@ -6,24 +6,15 @@ set -x
 # Remove .git in src if it exists to avoid nested git repos
 rm -rf src/.git
 
-# Generate route manifest before commit
-pnpm generate-routes
-
 # Scan for secrets in staged changes (gitleaks-secret-scanner)
 # Default mode is diff-mode=staged; no args needed
 pnpm exec gitleaks-secret-scanner
-
-# Stage generated files so they are included in the commit
-# Ignore if a file doesn't exist yet
-
-# Prune dependencies and apply changes to package.json
-pnpm prune-deps
 
 # Install dependencies to update lock file
 pnpm install
 
 # Stage updated files if changed
-git add -f -- AGENTS.md src/AGENTS.md src/lib/routes.generated.ts public/robots.txt package.json pnpm-lock.yaml 2>/dev/null || true
+git add -f -- AGENTS.md src/lib/routes.generated.ts public/robots.txt package.json pnpm-lock.yaml 2>/dev/null || true
 
 # Run lint-staged to format/lint staged files
 pnpm exec lint-staged
