@@ -1,11 +1,11 @@
 # Project Conventions
 
 - Keep files short.
-- Implement features in `page.tsx` by default; extract components only when essential.
+- Implement features in `src/app/page.tsx` by default; extract components only when essential.
 - Ensure responsive layouts across every screen size.
 - Favor React, Tailwind CSS, and shadcn/ui over custom CSS or vanilla JS.
 - Use `next/link` or `next/router` for internal links; avoid `<a>` tags.
-- Build with the App Router (`app` directory), not the Pages Router.
+- Build with the App Router (`src/app` directory), not the Pages Router.
 - Access Supabase via the client with `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` only.
 - Deliver expressive, modern UI/UX with contemporary polish.
 - Minimize routing; treat the app as a single page unless more routes are required.
