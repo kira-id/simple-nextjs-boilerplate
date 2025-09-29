@@ -14,7 +14,6 @@
     "stylelint": "stylelint \"**/*.css\"",
     "stylelint:fix": "stylelint \"**/*.css\" --fix",
     "typecheck": "NODE_OPTIONS=\"--max-old-space-size=4096\" sh -c 'if [ $# -gt 0 ]; then tsc --noEmit --jsx preserve --skipLibCheck \"$@\"; else tsc --noEmit -p tsconfig.json; fi' --",
-    "prepare": "husky",
     "scan:staged": "gitleaks-secret-scanner",
     "scan:all": "gitleaks-secret-scanner --all",
     "scan:history": "gitleaks-secret-scanner --history"
@@ -41,7 +40,6 @@
     "eslint": "^9",
     "eslint-config-next": "15.5.2",
     "gitleaks-secret-scanner": "^1.2.2",
-    "husky": "^9.1.7",
     "jsdom": "^26.0.0",
     "lint-staged": "^16.1.6",
     "micromatch": "^4.0.8",
