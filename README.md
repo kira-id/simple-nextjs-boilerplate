@@ -1,127 +1,167 @@
-## Kira4i Next.js Scaffold
+# Simple Next.js Boilerplate
 
-This repository is a scaffold/boilerplate for building web apps with Next.js. It gives you a clean starting point with sensible defaults and a small set of utilities you can opt into as your needs grow.
+A minimal, production-ready Next.js 15 starter with TypeScript, Tailwind CSS v4, and Supabase integration. Designed for developers who want to build modern web applications quickly without unnecessary complexity.
 
-Key goals:
+## Why This Repository
 
-- Fast start with the App Router, TypeScript, and Tailwind CSS v4.
-- Clear conventions in one place (AGENTS.md) generated from module configs.
-- A route manifest generator used by the XML sitemap.
+This boilerplate provides a clean, opinionated foundation for Next.js projects with:
+- **Zero-config setup** for core tooling (TypeScript, ESLint, Prettier, Tailwind)
+- **Built-in Supabase client** with server-side safety
+- **Automatic route manifest** and sitemap generation
+- **Modern stack** (Next.js 15 App Router, React 19, Tailwind CSS v4)
+- **Development best practices** (linting, formatting, type checking)
 
-## Tech Stack
+## Background
 
-- Next.js 15 (App Router) with Turbopack dev
-- React 19
-- TypeScript 5
-- Tailwind CSS v4 via `@tailwindcss/postcss` + `autoprefixer`
-- ESLint 9 (flat config) with TypeScript and Vitest plugins
-- Vitest 3 (test runner)
-- `@supabase/supabase-js` client helper (SSR‑safe anon key)
-- `lucide-react` icons
+Created for developers who need:
+- A starting point that follows Next.js best practices
+- Minimal dependencies but with essential tooling pre-configured
+- Clear conventions without being overly prescriptive
+- Production-ready configuration from day one
 
-Note: Additional libraries appear in AGENTS.md because they are part of the default guidance. They are only added to `package.json` when you enable the corresponding module(s).
+## Use Cases
 
-## Getting Started
+Ideal for:
+- Building marketing sites with dynamic content
+- Creating admin dashboards with Supabase backend
+- Prototyping full-stack applications
+- Projects requiring SEO-friendly static generation
+- Teams wanting consistent code quality standards
 
-Prereqs
+## Quick Start
 
-- Node 18+ recommended
-- pnpm (preferred). The repo’s conventions assume pnpm.
+```bash
+pnpm install
+cp .env.example .env.local
+# Edit .env.local with your Supabase credentials
+node scripts/generate-routes.mjs
+pnpm dev
+```
 
-Setup
+Your app will be running at http://localhost:3000
 
-1. Install deps
-   - `pnpm install`
-2. Configure env (see `.env.example`)
-   - `cp .env.example .env.local`
-   - Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY`
-   - Optional: set `NEXT_PUBLIC_BASE_PATH` if deploying under a subpath (e.g. `/my-app`)
-3. Generate route manifest (required once after clone)
-   - `node scripts/generate-routes.mjs`
-   - This creates `src/lib/routes.generated.ts` and ensures `public/robots.txt` has a Sitemap line.
-4. Start dev server
-   - `pnpm dev`
-   - Open http://localhost:3000
+## Detailed Installation and Usage
 
-Project entry points
+### Prerequisites
+- Node.js 18+
+- pnpm (recommended)
 
-- App shell: `src/app/layout.tsx`
-- Home page: `src/app/page.tsx`
-- Styles: `src/app/globals.css` (Tailwind v4)
-- Supabase server client: `src/server/supabase/client.ts`
+### Setup Steps
 
-## Scripts
+1. **Install dependencies**
+   ```bash
+   pnpm install
+   ```
 
-- `pnpm dev` — Run Next.js dev server (Turbopack)
-- `pnpm build` / `pnpm start` — Build and serve the production bundle
-- `pnpm lint` / `pnpm lint:ci` / `pnpm lint:fix` — ESLint workflows
-- `pnpm lint-changed` — Lint only files changed since the last Git commit baseline
-- `pnpm format` / `pnpm format:check` — Prettier formatting
-- `pnpm stylelint` / `pnpm stylelint:fix` — CSS linting
-- `pnpm typecheck` — TypeScript project check
-- `pnpm generate-routes` — Generate `src/lib/routes.generated.ts` and update `public/robots.txt`
-- `pnpm prune-deps` — Prune unused dependencies (writes changes with `--apply`)
-- `pnpm scan:staged` / `pnpm scan:all` / `pnpm scan:history` — Secret scanning (gitleaks)
+2. **Configure environment**
+   ```bash
+   cp .env.example .env.local
+   ```
+   Edit `.env.local` with:
+   - `NEXT_PUBLIC_SUPABASE_URL` - Your Supabase project URL
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` - Your Supabase anon key
 
-## Environment
+3. **Generate routes** (required once)
+   ```bash
+   node scripts/generate-routes.mjs
+   ```
+   This creates:
+   - `src/lib/routes.generated.ts` - Type-safe route manifest
+   - Updates `public/robots.txt` with sitemap reference
 
-Required
+4. **Start development server**
+   ```bash
+   pnpm dev
+   ```
 
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY`
+### Key Files
 
-Optional
+- **Entry points:**
+  - `src/app/layout.tsx` - Root layout
+  - `src/app/page.tsx` - Home page (empty starter)
+  - `src/app/globals.css` - Tailwind CSS v4 styles
 
-- `NEXT_PUBLIC_BASE_PATH` or `BASE_PATH` — e.g. `/kira4i` when deploying under a subpath
-- `NEXT_PUBLIC_SITE_URL` or `SITE_URL` — used by the route generator for absolute sitemap URLs
+- **Supabase client:**
+  - `src/server/supabase/client.ts` - Server-side Supabase client
 
-Security note
+- **Generated files:**
+  - `src/lib/routes.generated.ts` - Route manifest (auto-generated)
 
-- This scaffold uses the Supabase publishable (anon) key on the server side, with Row Level Security expected to protect data. Do not use the service role key here.
+### Available Scripts
 
-## Routes and Sitemap
+| Command | Description |
+|---------|-------------|
+| `pnpm dev` | Start dev server with Turbopack |
+| `pnpm build` | Create production build |
+| `pnpm start` | Run production server |
+| `pnpm lint` | Run ESLint |
+| `pnpm lint:fix` | Auto-fix linting issues |
+| `pnpm format` | Format code with Prettier |
+| `pnpm typecheck` | TypeScript type checking |
+| `pnpm generate-routes` | Regenerate route manifest |
+| `pnpm scan:staged` | Secret scanning (gitleaks) |
 
-- `scripts/generate-routes.mjs` scans static routes in `src/app` and `src/pages`, merges any `public/sitemap-extra.json`, writes `src/lib/routes.generated.ts`, and ensures `public/robots.txt` contains a `Sitemap:` line.
-- `src/app/sitemap.ts` uses the generated manifest to serve `/sitemap.xml`.
-- If you see a compile error about `routes.generated.ts` missing, run the generator once after checkout.
+## Development Progress
 
-## Modules & Conventions
+### What's Included
+- ✅ Next.js 15 with App Router
+- ✅ TypeScript 5 configuration
+- ✅ Tailwind CSS v4 with dark mode support
+- ✅ Supabase client integration
+- ✅ Route manifest generator
+- ✅ XML sitemap generation
+- ✅ ESLint with TypeScript support
+- ✅ Prettier formatting
+- ✅ Stylelint for CSS
+- ✅ Git hooks for pre-commit checks
+- ✅ Secret scanning integration
 
-- Module configs live in `conventions/*.json`.
-- The `default` module is always included for baseline guidance.
+### What's Not Yet Solved
+- Authentication flows (Supabase Auth not configured)
+- Database migrations
+- API route examples
+- Testing setup (Vitest mentioned but not configured)
+- CI/CD pipeline configuration
+- Docker setup
+- Internationalization
+- Advanced caching strategies
+- Performance monitoring
 
-## Project Notes
+## Architecture
 
-- This repository is a scaffold—replace the example home page and content with your app.
-- UI uses Tailwind CSS v4 and avoids external images; visual elements are procedurally styled.
-- Use App Router for new pages (`src/app/...`). The Pages Router stub exists only for compatibility.
+```
+src/
+├── app/          # App Router pages
+├── components/   # Reusable UI components
+├── features/     # Feature modules
+├── lib/          # Shared utilities
+├── server/       # Server-side code
+└── sql/          # SQL files
+```
 
-## Repository Structure (high level)
+## Conventions
 
-- `src/app` — App Router pages and route files (e.g., `sitemap.ts`)
-- `src/components` — Reusable global UI primitives (aliased as `@ui/*`)
-- `src/features/<feature>/` — Feature slices
-  - `ui/` — RSC by default; mark client parts with `'use client'`
-  - `server/` — server actions/services; put `import 'server-only'` at the top
-  - `lib/` — pure helpers for the feature
-- `src/server/` — Cross-cutting server-only code (aliased as `@server/*`)
-  - `supabase/` — server client and auth helpers
-  - `services/` — domain-agnostic services
-- `src/lib` — Environment-agnostic helpers (e.g., generated `routes.generated.ts`)
-- `src/sql` — Raw SQL files (aliased as `@sql/*`)
-- `conventions` — Module definitions (`default.json`, `gamedev.json`)
-- `scripts` — Utilities (`generate-routes.mjs`, `lint-changed.js`, `prune-deps.js`)
-- `public` — Static assets and `robots.txt`
+- Use App Router (`src/app`) for all new pages
+- Server components by default, add `'use client'` only when needed
+- Feature organization: `src/features/<name>/` with `ui/`, `server/`, `lib/` subdirectories
+- Server-only code must import `'server-only'` at top
+- Path aliases: `@features/*`, `@server/*`, `@ui/*`, `@lib/*`, `@sql/*`
 
-Path aliases (tsconfig `paths`): `@features/*`, `@server/*`, `@ui/*`, `@lib/*`, `@sql/*`.
+## License
 
-## FAQ
+This project is licensed under the [Apache License 2.0](LICENSE).
 
-- The conventions list mentions libraries that aren’t installed?
-  - Expected. They are part of the guidance. Only enabled modules add packages to `package.json`.
-- How do I prune unused deps?
-  - `node scripts/prune-deps.js` (dry-run). Review `prune-deps.report.json` and `package.pruned.json`. Use `--apply` to write changes (will back up `package.json`).
+## Contributing
+
+Contributions welcome! Please:
+1. Fork the repository
+2. Create a feature branch
+3. Follow existing code style
+4. Add tests for new features
+5. Submit a pull request
+
+For major changes, please open an issue first to discuss the proposed changes.
 
 ---
 
-Happy hacking! If anything is unclear or you want this scaffold to include more batteries by default, open an issue or enable the relevant module.
+Built with ❤️ for developers who want to ship fast without sacrificing quality.
